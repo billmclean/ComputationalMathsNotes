@@ -1,0 +1,276 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsfonts,amsthm}
+\usepackage[margin=2cm]{geometry}
+\usepackage[capitalise]{cleveref}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\iprod}[1]{\langle#1\rangle}
+\newcommand{\argmin}{\operatorname{arg\,min}}
+\newcommand{\trans}{^{\text{t}}}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+\newcommand{\image}{\operatorname{im}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+%\crefname{lemma}{lemma}{lemmas}
+%\Crefname{lemma}{Lemma}{Lemmas}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%opening
+\title{Notes on Mixed Methods}
+\author{Bill McLean}
+\date{\today}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\maketitle
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Legendre transform}
+Let $V$ be a real Hilbert space with inner product~$\iprod{\cdot,\cdot}$,
+and consider a functional~$\Phi:V\to\mathbb{R}$.  We assume that $\Phi$ is
+convex:
+\[
+\Phi\bigl((1-t)u_1+tu_2\bigr)\le(1-t)\Phi(u_1)+t\Phi(u_2)
+\quad\text{for $u_1$, $u_2\in V$ and $0\le t\le1$.}
+\]
+The \emph{Legendre transform} of~$\Phi$ is the
+functional~$\Phi^\star:V\to\mathbb{R}$ defined by
+\begin{equation}\label{eq: Phi star}
+\Phi^\star(p)=\sup_{u\in V}\bigl(\iprod{p,u}-\Phi(u)\bigr)
+\quad\text{for $p\in V$.}
+\end{equation}
+Notice that $\Phi^*(p)$ is finite iff $\Phi(u)-\iprod{p,u}$ is bounded below;
+a sufficient condition is that $|\Phi(u)/\|u\|\to\infty$ as~$\|u\|\to\infty$.
+
+\begin{lemma}
+$\Phi^\star$ is convex.
+\end{lemma}
+\begin{proof} For $p_1$, $p_2\in V$ and $0\le t\le1$,
+\begin{align*}
+\Phi^*\bigl((1-t)p_1+tp_2\bigr)&=\sup_{u\in V}\bigl(
+    \iprod{(1-t)p_1+tp_2,u}-\Phi(u)\bigr)\\
+    &=\sup_{u\in V}\Bigl((1-t)\bigl(\iprod{p_1,u}-\Phi(u)\bigr)
+    +t\bigl(\iprod{p_2,u}-\Phi(u)\bigr)\Bigr)\\
+    &\le(1-t)\sup_{u\in V}\bigl(\iprod{p_1,u}-\Phi(u)\bigr)
+    +t\sup_{u\in V}\bigl(\iprod{p_2,u}-\Phi(u)\bigr)\\
+    &=(1-t)\Phi^\star(p_1)+t\Phi^\star(p_2),
+\end{align*}
+so $\Phi^\star$ is convex (even if $\Phi$ is not).
+\end{proof}
+
+If $\Phi$ is differentiable at~$u$, then via the Riesz Representation Theorem
+we can view $\Phi'(u)$ as an element of~$V$ satisfying
+\[
+\Phi(u+h)=\Phi(u)+\iprod{\Phi'(u),h}+o(h)\quad\text{as $h\to0$.}
+\]
+
+\begin{lemma}\label[lemma]{lem: p Phi' u}
+Let $p\in V$ and suppose that the supremum in~\eqref{eq: Phi star} is achieved
+at~$u\in V$ so $\Phi^\ast(p)=\iprod{p,u}-\Phi(u)$.  If $\Phi$ is differentiable
+at~$u$, then $p=\Phi'(u)$.
+\end{lemma}
+\begin{proof}
+In this case, the function $f(u)=\iprod{p,u}-\Phi(u)$ is also differentiable
+with $f'(u)=p-\Phi'(u)$, and $f'(u)=0$.
+\end{proof}
+
+\begin{theorem}
+The Legendre transform of~$\Phi^\star$ satisfies
+\[
+\Phi^{\star\star}(u)\le\Phi(u)\quad\text{for all $u\in V$.}
+\]
+If $\Phi$ is differentiable at~$u$, then $\Phi^{\star\star}(u)=\Phi(u)$.
+\end{theorem}
+\begin{proof}
+The definition~\eqref{eq: Phi star} means that
+$\iprod{p,u}-\Phi(u)\le\Phi^\star(p)$ and so
+$\iprod{u,p}-\Phi^\star(p)\le\Phi(u)$ for all $p\in V$, implying that
+$\Phi^{\star\star}(u)\le\Phi(u)$.  If $\Phi$ is differentiable at~$u$, then
+since $\Phi$ is convex
+\[
+\Phi(v)\ge\Phi(u)+\iprod{\Phi'(u),v-u}=\iprod{q,v}+r\quad\text{for $v\in V$,}
+\]
+where $q=\Phi'(u)$ and $r=\Phi(u)-\iprod{q,u}$.  Thus,
+$\iprod{q,v}-\Phi(v)\le -r$ so $\Phi^*(q)\le -r$ and hence
+$-\Phi^*(q)\ge r$.   Therefore,
+\[
+\Phi^{\star\star}(u)=\sup_{p\in V}\bigl(\iprod{p,u}-\Phi(u)\bigr)
+\ge\iprod{q,u}-\Phi^\star(q)\ge\iprod{q,u}+r=\Phi(u),
+\]
+implying that $\Phi^{\star\star}(u)=\Phi(u)$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Quadratic functionals}
+
+Now consider the particular case of a quadratic functional
+\begin{equation}\label{eq: Phi quadratic}
+\Phi(u)=\tfrac12 a(u,u)-F(u)\quad\text{for $u\in H$,}
+\end{equation}
+where $a:V\times V\to\mathbb{R}$ is a bounded, symmetric and coercive bilinear
+form, and $F:V\to\mathbb{R}$ is a bounded linear functional.  Thus, there are
+positive constants $m$, $M$, and $\Lambda$ such that
+\[
+|a(u,v)|\le M\|u\|_V\|v\|_V,\qquad a(u,u)\ge\|u\|_V^2,\qquad
+|F(v)|\le C\|v\|_V
+\]
+for all $u$, $v\in V$.
+
+\begin{lemma}
+The quadratic functional~\eqref{eq: Phi quadratic} is strictly convex.
+\end{lemma}
+\begin{proof}
+Let $u$, $v\in V$ and $0\le t\le1$. Using the identity
+\begin{align*}
+2\Bigl(\bigl((1-t)\Phi(u)+t\Phi(v)-\Phi\bigl((1-t)u+tv\bigr)\Bigr)
+    &=(1-t)a(u,u)+ta(v,v)-(1-t)^2a(u,u)\\
+&\qquad{}-2t(1-t)a(u,v)-t^2a(v,v)\\
+&=(1-t)t[a(u,u)+a(v,v)-2a(u,v)]\\
+&=(1-t)ta(u-v,u-v),
+\end{align*}
+we deduce by coercivity that
+\[
+\bigl((1-t)\Phi(u)+t\Phi(v)-\Phi\bigl((1-t)u+tv\bigr)
+    \ge\tfrac12 m(1-t)t\|u-v\|_V^2\ge0,
+\]
+with strict inequality for $u\ne v$ and $0<t<1$.
+\end{proof}
+
+Since
+\[
+\Phi(u+h)=\Phi(u)+a(u,h)-F(h)+\tfrac12a(h,h)
+\]
+we see that $\iprod{\Phi'(u),h}=a(u,h)-F(h)$, we see that for~$u\in V$ the
+following are equivalent:
+\begin{enumerate}
+\item $u=\argmin_{v\in V}\Phi(v)$;
+\item $\Phi'(u)=0$;
+\item $a(u,v)=F(v)$ for all $v\in V$.
+\end{enumerate}
+Moreover, the Lax--Milgram Theorem shows that there exists a unique
+such~$u\in V$.  It then follows by \cref{lem: p Phi' u} implies that
+\[
+\Phi^\star(p)=\iprod{p,u}_V\quad\text{for $p\in V$.}
+\]
+
+Let $Q$ be a second real Hilbert space and let $b:V\times Q\to\mathbb{R}$ be a
+bounded bilinear form and $G:Q\to\mathbb{R}$ a second bounded linear
+functional.  We define the bilinear functional
+\[
+L(u,q)=\tfrac12a(u,u)-b(u,q)-F(v)-G(q)=\Phi(u)-b(u,q)-G(q)
+\]
+for $u\in V$ and $q\in Q$.  If $h\in V$ and $k\in Q$, then
+\begin{align*}
+L(u+h,q+k)&=\Phi(u+h)-b(u+h,q+k)-G(q+k)\\
+    &=L(u,q)+a(u,h)-F(h)-b(h,q)-b(u,k)-G(k)+\tfrac12a(h,h)-b(h,k)
+\end{align*}
+and therefore
+\[
+DL(u,q;h,k)=a(u,h)-F(h)-b(h,q)-b(u,k)-G(k)
+\]
+Suppose $(u,q)$ is a saddle point of~$L$, that is,
+\[
+L(u,q)=\mathop{\inf\vphantom{p}}_{v\in V}\sup_{r\in Q}L(v,r).
+\]
+It follows that $DL(u,q;h,k)=0$ for all $h\in V$ and $k\in Q$, and so
+\begin{equation}\label{eq: saddle problem}
+\begin{aligned}
+a(u,h)-b(h,q)&=F(h)&&\text{for $h\in V$,}\\
+-b(u,k)&=G(k)&&\text{for $k\in Q$.}
+\end{aligned}
+\end{equation}
+
+We can define bounded linear operators $A:V\to V'$ and $B:V\to Q'$ by
+\[
+\iprod{Au,v}_{V'\times V}=a(u,v)\quad\text{and}\quad
+\iprod{Bu,q}_{Q'\times V}=b(u,q)\quad\text{for $u$, $v\in V$ and $q\in Q$.}
+\]
+The transposed operator~$B\trans:Q\to V'$ is defined as usual by
+\[
+\iprod{B\trans q,v}_{V'\times V}=b(v,q).
+\]
+In this way, the variational equations~\eqref{eq: saddle problem} are
+equivalent to
+\begin{equation}\label{eq: saddle problem operators}
+\begin{aligned}
+Au-B\trans q&=F,\\
+-Bu&=G.
+\end{aligned}
+\end{equation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Finite dimensional saddle points problems}
+
+In this section, we consider the finite dimensional case
+\[
+\dim V=n\quad\text{and}\quad\dim Q=m.
+\]
+Representing the operators $A$~and $B$ in~\eqref{eq: saddle problem operators}
+as matrices $\bs{A}\in\mathbb{R}^{n\times n}$~and
+$\bs{B}\in\mathbb{R}^{m\times n}$, respectively, we are led to the system
+\begin{equation}\label{eq: saddle problem matrix}
+\begin{aligned}
+\bs{A}\bs{u}-\bs{B}^\top\bs{q}&=\bs{f},\\
+-\bs{B}\bs{u}&=\bs{g},
+\end{aligned}
+\end{equation}
+for vectors $\bs{u}$, $\bs{f}\in\mathbb{R}^n$ and $\bs{q}$,
+$\bs{g}\in\mathbb{R}^m$.  This system can also be written as a single
+matrix-vector equation,
+\begin{equation}\label{eq: matrix M}
+\bs{M}\bs{x}=\bs{b}\quad\text{where}\quad
+\bs{M}=\begin{bmatrix}\bs{A}&-\bs{B}\\ -\bs{B}&\bs{0}\end{bmatrix},\quad
+\bs{x}=\begin{bmatrix}\bs{u}\\ \bs{q} \end{bmatrix},\quad
+\bs{b}=\begin{bmatrix}\bs{f}\\ \bs{g} \end{bmatrix}.
+\end{equation}
+
+Let
+\[
+K=\ker\bs{B}=\{\,\bs{v}\in\mathbb{R}^n:\bs{B}\bs{v}=\bs{0}\,\}
+\]
+and suppose $\bs{\nu}_1$, $\bs{\nu}_2$, \dots, $\bs{\nu}_r$ is an orthonormal
+basis for~$K$.  The matrix
+\[
+\bs{Q}_K=\sum_{j=1}^r\bs{\nu}_j\bs{\nu}_j^\top\in\mathbb{R}^{n\times n}
+\]
+maps a vector~$\bs{v}\in\mathbb{R}^n$ to its orthogonal
+projection~$\bs{Q}_K\bs{v}$ in~$K$, that is,
+\[
+\bs{Q}_K\bs{v}\in K\quad\text{and}\quad\bs{v}-\bs{Q}_K\bs{v}\perp K
+\quad\text{for all $\bs{v}\in\mathbb{R}^n$.}
+\]
+
+\begin{theorem}
+The matrix~$\bs{M}$ in~\eqref{eq: matrix M} is non-singular iff both of the
+following conditions hold:
+\begin{enumerate}
+\item $\ker\bs{Q}_K\bs{A}=\{\bs{0}\}$ or equivalently
+$K=\{\,\bs{Q}_K\bs{A}\bs{v}:\bs{v}\in K\,\}$;
+\item $\ker\bs{B}^\top=\{\bs{0}\}$ or equivalently $\image\bs{B}=\mathbb{R}^m$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose that both conditions hold and let $\bs{x}\in\mathbb{R}^{n+m}$
+satisfy $\bs{M}\bs{x}=\bs{0}$.  For $\bs{u}$~and $\bs{q}$ as
+in~\eqref{eq: matrix M},
+\begin{align*}
+\bs{A}\bs{u}-\bs{B}^\top\bs{q}&=\bs{0},\\
+-\bs{B}\bs{u}&=\bs{0}.
+\end{align*}
+The second equation shows $\bs{u}\in K$ and thus $\bs{u}=\bs{0}$ by
+condition~2. The first equation implies that
+$\bs{Q}_K\bs{A}\bs{u}=\bs{Q}_K\bs{B}^\top\bs{q}$, and we have
+$\bs{\nu}_j^\top\bs{B}^\top=(\bs{B}\bs{\nu}_j)^\top=\bs{0}^\top$
+because~$\bs{\nu}_j\in K$ for~$1\le j\le r$, so
+$\bs{Q}_K\bs{B}^\top=\bs{0}$.  Hence, $\bs{Q}_K\bs{A}\bs{u}=\bs{0}$ and
+therefore $\bs{u}=\bs{0}$ by condition~1, showing that $\bs{x}=\bs{0}$ and
+consequently $\bs{M}$ is non-singular.
+
+Conversely, suppose that $\bs{M}$ is non-singular.  Let $\bs{f}\in K$ and let
+$\bs{x}$ be the unique solution to~\eqref{eq: saddle problem matrix}
+with~$\bs{g}=\bs{0}$.  Condition~1 is satisfied because
+$\bs{Q}_K\bs{A}\bs{u}=\bs{Q}_K\bs{B}\bs{q}+\bs{Q}_K\bs{f}
+=\bs{0}+\bs{f}=\bs{f}$.  Next, let $\bs{g}\in\mathbb{R}^m$ and let $\bs{x}$
+be the unique solution to~\eqref{eq: saddle problem matrix}
+with~$\bs{f}=\bs{0}$.  Condition~2 is satisfied because
+$\bs{B}(-\bs{u})=\bs{g}$.
+ \end{proof}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}
