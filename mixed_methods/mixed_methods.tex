@@ -12,6 +12,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 %\crefname{lemma}{lemma}{lemmas}
 %\Crefname{lemma}{Lemma}{Lemmas}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -179,10 +180,10 @@ a(u,h)-b(h,q)&=F(h)&&\text{for $h\in V$,}\\
 \end{equation}
 
 We can define bounded linear operators $A:V\to V'$ and $B:V\to Q'$ by
-\[
+\begin{equation}\label{eq: A B operators}
 \iprod{Au,v}_{V'\times V}=a(u,v)\quad\text{and}\quad
 \iprod{Bu,q}_{Q'\times V}=b(u,q)\quad\text{for $u$, $v\in V$ and $q\in Q$.}
-\]
+\end{equation}
 The transposed operator~$B\trans:Q\to V'$ is defined as usual by
 \[
 \iprod{B\trans q,v}_{V'\times V}=b(v,q).
@@ -195,8 +196,20 @@ Au-B\trans q&=F,\\
 -Bu&=G.
 \end{aligned}
 \end{equation}
+
+We can also characterise $u$ as the solution of a constrained minimisation
+problem with~$q$ playing the role of a Lagrange multiplier.  In fact,
+\[
+\Phi(u)=\inf_{Bu+G=0}\Phi(u).
+\]
+To see why, define the uncontrained objective function
+\[
+\Psi(u)=\Phi(u)-\iprod{q,Bu+g}=\Phi(u)-\iprod{B\trans q,u}-\iprod{q,g}
+\]
+and observe that $\Psi'(u)=\Phi'(u)-B\trans q$ so the optimality condition
+$\Psi'(u)=0$ is equivalent to $a(u,v)-F(v)-B\trans q=0$.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Finite dimensional saddle points problems}
+\section{Finite dimensional saddle point problems}
 
 In this section, we consider the finite dimensional case
 \[
@@ -216,7 +229,7 @@ $\bs{g}\in\mathbb{R}^m$.  This system can also be written as a single
 matrix-vector equation,
 \begin{equation}\label{eq: matrix M}
 \bs{M}\bs{x}=\bs{b}\quad\text{where}\quad
-\bs{M}=\begin{bmatrix}\bs{A}&-\bs{B}\\ -\bs{B}&\bs{0}\end{bmatrix},\quad
+\bs{M}=\begin{bmatrix}\bs{A}&-\bs{B}^\top\\ -\bs{B}&\bs{0}\end{bmatrix},\quad
 \bs{x}=\begin{bmatrix}\bs{u}\\ \bs{q} \end{bmatrix},\quad
 \bs{b}=\begin{bmatrix}\bs{f}\\ \bs{g} \end{bmatrix}.
 \end{equation}
@@ -236,12 +249,13 @@ projection~$\bs{Q}_K\bs{v}$ in~$K$, that is,
 \bs{Q}_K\bs{v}\in K\quad\text{and}\quad\bs{v}-\bs{Q}_K\bs{v}\perp K
 \quad\text{for all $\bs{v}\in\mathbb{R}^n$.}
 \]
+Thus, $\bs{Q}_K\bs{v}=\bs{v}$ iff $\bs{v}\in K$.
 
-\begin{theorem}
+\begin{theorem}\label{thm: M non singular}
 The matrix~$\bs{M}$ in~\eqref{eq: matrix M} is non-singular iff both of the
 following conditions hold:
 \begin{enumerate}
-\item $\ker\bs{Q}_K\bs{A}=\{\bs{0}\}$ or equivalently
+\item $\ker\bs{Q}_K\bs{A}\bs{Q}_K=\{\bs{0}\}$ or equivalently
 $K=\{\,\bs{Q}_K\bs{A}\bs{v}:\bs{v}\in K\,\}$;
 \item $\ker\bs{B}^\top=\{\bs{0}\}$ or equivalently $\image\bs{B}=\mathbb{R}^m$.
 \end{enumerate}
@@ -272,5 +286,122 @@ be the unique solution to~\eqref{eq: saddle problem matrix}
 with~$\bs{f}=\bs{0}$.  Condition~2 is satisfied because
 $\bs{B}(-\bs{u})=\bs{g}$.
  \end{proof}
+\begin{corollary}
+If $\bs{M}$ is non-singular, then $m\le n$.
+\end{corollary}
+
+We can also consider a more general matrix of the form
+\begin{equation}\label{eq: M with C}
+\bs{M}=\begin{bmatrix}\bs{A}&-\bs{B}^\top\\ -\bs{B}&-\bs{C}\end{bmatrix},
+\end{equation}
+in which the lower right block may be non-zero.
+
+\begin{lemma}\label{lem: Ax zero}
+Assume that $\bs{A}$ is symmetric and positive semidefinite.  If
+$\bs{x}^\top\bs{A}\bs{x}=0$ then $\bs{A}\bs{x}=\bs{0}$.
+\end{lemma}
+\begin{proof}
+Assume $\bs{x}^\top\bs{A}\bs{x}=0$ and let $\bs{z}\in\mathbb{R}^n$.
+The function
+\[
+p(t)=(\bs{x}+t\bs{z})^\top\bs{A}(\bs{x}+t\bs{z})=at+bt^2
+\]
+for $a=\bs{x}^\top\bs{A}\bs{z}+\bs{z}^\top\bs{A}\bs{x}$~and
+$\bs{b}=\bs{z}^\top\bs{A}\bs{z}$.  Since $\bs{A}$ is symmetric,
+\[
+\bs{x}^\top\bs{A}\bs{z}=(\bs{x}^\top\bs{A}\bs{z})^\top
+=\bs{z}^\top\bs{A}^\top\bs{x}=\bs{z}^\top\bs{A}\bs{x},
+\]
+so $a=2\bs{z}^\top\bs{A}\bs{x}$.  Moreover, since $\bs{A}$ is positive
+semidefinite, $p(t)\ge0$ for all~$t$, which implies that $a=0$.  Hence,
+$\bs{z}^\top\bs{A}\bs{x}=0$ for all~$\bs{z}\in\mathbb{R}^n$, and by choosing
+$\bs{z}=\bs{A}\bs{x}$ we conclude that $\bs{A}\bs{x}=\bs{0}$.
+\end{proof}
+
+\begin{theorem}
+Assume that $\bs{A}$ and $\bs{B}$ satisfy conditions 1 and 2 of
+\cref{thm: M non singular}.  If both $\bs{A}$ and $\bs{C}$ are positive
+semidefinite, and if at least one is symmetric, then $\bs{M}$ is non-singular.
+\end{theorem}
+\begin{proof}
+Consider the homogeneous linear system $\bs{M}\bs{x}=\bs{0}$, that is,
+\begin{align*}
+\bs{A}\bs{u}-\bs{B}^\top\bs{q}&=\bs{0},\\
+-\bs{B}\bs{u}-\bs{C}\bs{q}&=\bs{0}.
+\end{align*}
+Hence,
+\begin{align*}
+\bs{u}^\top\bs{A}\bs{u}-\bs{u}^\top\bs{B}^\top\bs{q}&=\bs{0},\\
+-\bs{q}^\top\bs{B}\bs{u}-\bs{q}^\top\bs{C}\bs{q}&=\bs{0},
+\end{align*}
+and so
+\[
+\bs{u}^\top\bs{A}\bs{u}=\bs{u}^\top\bs{B}^\top\bs{q}
+=(\bs{u}^\top\bs{B}^\top\bs{q})^\top=\bs{q}^\top\bs{B}\bs{u}
+=-\bs{q}^\top\bs{C}\bs{q}.
+\]
+It follows that $\bs{u}^\top\bs{A}\bs{u}+\bs{q}^\top\bs{C}\bs{q}=0$ and
+therefore, because both $\bs{A}$~and $\bs{C}$ are positive semidefinite,
+\[
+\bs{u}^\top\bs{A}\bs{u}=0\quad\text{and}\quad
+\bs{q}^\top\bs{C}\bs{q}=0.
+\]
+In addition,
+\[
+\bs{Q}_K\bs{A}\bs{u}=\bs{Q}_K\bs{B}^\top\bs{q}=\bs{0}.
+\]
+
+If $\bs{A}$ is symmetric, then $\bs{A}\bs{u}=\bs{0}$ by
+\cref{lem: Ax zero} and hence $\bs{B}^\top\bs{q}=\bs{0}$, so $\bs{q}=\bs{0}$
+by condition~2 of \cref{thm: M non singular}.  Thus, $\bs{B}\bs{u}
+=-\bs{C}\bs{q}=\bs{0}$ or in other words $\bs{u}\in K=\ker\bs{B}$, so
+$\bs{Q}_K\bs{A}\bs{Q}_K\bs{u}=\bs{Q}_K\bs{A}\bs{u}=\bs{0}$
+implying $\bs{u}=\bs{0}$ by condition~1 of \cref{thm: M non singular}.
+In this way, both $\bs{u}$~and $\bs{q}$ must be zero, showing that
+$\bs{x}=\bs{0}$.
+
+Similarly, if $\bs{C}$ is symmetric, then $\bs{C}\bs{q}=\bs{0}$ so
+$\bs{B}\bs{u}=\bs{0}$.  Thus, $\bs{u}\in K=\ker\bs{B}$ implying
+$\bs{u}=\bs{0}$, as before. In turn, $\bs{B}^\top\bs{q}=\bs{A}\bs{u}=\bs{0}$
+so $\bs{q}=\bs{0}$, and showing once again that $\bs{x}=\bs{0}$.
+\end{proof}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Saddle point problem in a Hilbert space}
+For real Hilbert spaces $V$~and $Q$, we again consider a bounded bilinear
+form~$b:V\times Q\to\mathbb{R}$ and its associated bounded linear
+operator~$B:V\to Q'$ defined as in~\eqref{eq: A B operators}.  Define the
+norms
+\[
+\|b\|=\sup_{v\in V, q\in Q}\frac{b(v,q)}{\|v\|_V\|q\|_Q}
+    =\sup_{v\in V}\frac{\|Bv\|_{Q'}}{\|v\|_V}=\|B\|.
+\]
+
+For any subspace $Z$ of a Hilbert space~$H$ we define the \emph{annihilator}
+\[
+Z^{\mathrm{a}}=\{\,\phi\in H':
+    \text{$\iprod{\phi,z}_{H'\times H}=0$ for all $z\in Z$}\,\},
+\]
+and likewise for any subspace~$W$ of the dual space~$H'$ we define
+\[
+{}^{\mathrm{a}}W=\{\,z\in H:
+    \text{$\iprod{\phi,z}_{H'\times H}=0$ for all $\phi\in W$}\,\}.
+\]
+Notice that $Z^{\mathrm{a}}$ is a closed subspace of~$H$, and
+${}^{\mathrm{a}} W$ is a closed subspace of~$H'$.
+
+\begin{theorem}
+For $b$ and $B$ as above, let
+\[
+K=\ker B\subseteq V\quad\text{and}\quad H=\ker B\trans\subseteq Q.
+\]
+The following are equivalent:
+\begin{enumerate}
+\item $\image B$ is closed in $Q'$;
+\item $\image B'$ is closed in $V'$;
+\item $K^{\mathrm{a}}=\image B\trans$;
+\item $H^{\mathrm{a}}=\image B$;
+\item
+\end{enumerate}
+\end{theorem}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \end{document}
