@@ -104,14 +104,14 @@ implying that $\Phi^{\star\star}(u)=\Phi(u)$.
 
 Now consider the particular case of a quadratic functional
 \begin{equation}\label{eq: Phi quadratic}
-\Phi(u)=\tfrac12 a(u,u)-F(u)\quad\text{for $u\in H$,}
+\Phi(u)=\tfrac12 a(u,u)-f(u)\quad\text{for $u\in H$,}
 \end{equation}
 where $a:V\times V\to\mathbb{R}$ is a bounded, symmetric and coercive bilinear
-form, and $F:V\to\mathbb{R}$ is a bounded linear functional.  Thus, there are
+form, and $f:V\to\mathbb{R}$ is a bounded linear functional.  Thus, there are
 positive constants $m$, $M$, and $\Lambda$ such that
 \[
 |a(u,v)|\le M\|u\|_V\|v\|_V,\qquad a(u,u)\ge\|u\|_V^2,\qquad
-|F(v)|\le C\|v\|_V
+|f(v)|\le C\|v\|_V
 \]
 for all $u$, $v\in V$.
 
@@ -137,35 +137,35 @@ with strict inequality for $u\ne v$ and $0<t<1$.
 
 Since
 \[
-\Phi(u+h)=\Phi(u)+a(u,h)-F(h)+\tfrac12a(h,h)
+\Phi(u+h)=\Phi(u)+a(u,h)-f(h)+\tfrac12a(h,h)
 \]
-we see that $\iprod{\Phi'(u),h}=a(u,h)-F(h)$, we see that for~$u\in V$ the
+we see that $\iprod{\Phi'(u),h}=a(u,h)-f(h)$, we see that for~$u\in V$ the
 following are equivalent:
 \begin{enumerate}
 \item $u=\argmin_{v\in V}\Phi(v)$;
 \item $\Phi'(u)=0$;
-\item $a(u,v)=F(v)$ for all $v\in V$.
+\item $a(u,v)=f(v)$ for all $v\in V$.
 \end{enumerate}
 Moreover, the Lax--Milgram Theorem shows that there exists a unique
-such~$u\in V$.  It then follows by \cref{lem: p Phi' u} implies that
+such~$u\in V$.  It then follows by \cref{lem: p Phi' u} that
 \[
 \Phi^\star(p)=\iprod{p,u}_V\quad\text{for $p\in V$.}
 \]
 
 Let $Q$ be a second real Hilbert space and let $b:V\times Q\to\mathbb{R}$ be a
-bounded bilinear form and $G:Q\to\mathbb{R}$ a second bounded linear
+bounded bilinear form and $g:Q\to\mathbb{R}$ a second bounded linear
 functional.  We define the bilinear functional
 \[
-L(u,q)=\tfrac12a(u,u)-b(u,q)-F(v)-G(q)=\Phi(u)-b(u,q)-G(q)
+L(u,q)=\tfrac12a(u,u)-b(u,q)-f(v)-g(q)=\Phi(u)-b(u,q)-g(q)
 \]
 for $u\in V$ and $q\in Q$.  If $h\in V$ and $k\in Q$, then
 \begin{align*}
-L(u+h,q+k)&=\Phi(u+h)-b(u+h,q+k)-G(q+k)\\
-    &=L(u,q)+a(u,h)-F(h)-b(h,q)-b(u,k)-G(k)+\tfrac12a(h,h)-b(h,k)
+L(u+h,q+k)&=\Phi(u+h)-b(u+h,q+k)-g(q+k)\\
+    &=L(u,q)+a(u,h)-f(h)-b(h,q)-b(u,k)-g(k)+\tfrac12a(h,h)-b(h,k)
 \end{align*}
 and therefore
 \[
-DL(u,q;h,k)=a(u,h)-F(h)-b(h,q)-b(u,k)-G(k)
+DL(u,q;h,k)=a(u,h)-f(h)-b(h,q)-b(u,k)-g(k)
 \]
 Suppose $(u,q)$ is a saddle point of~$L$, that is,
 \[
@@ -174,8 +174,8 @@ L(u,q)=\mathop{\inf\vphantom{p}}_{v\in V}\sup_{r\in Q}L(v,r).
 It follows that $DL(u,q;h,k)=0$ for all $h\in V$ and $k\in Q$, and so
 \begin{equation}\label{eq: saddle problem}
 \begin{aligned}
-a(u,h)-b(h,q)&=F(h)&&\text{for $h\in V$,}\\
--b(u,k)&=G(k)&&\text{for $k\in Q$.}
+a(u,h)-b(h,q)&=f(h)&&\text{for $h\in V$,}\\
+-b(u,k)&=g(k)&&\text{for $k\in Q$.}
 \end{aligned}
 \end{equation}
 
@@ -192,15 +192,15 @@ In this way, the variational equations~\eqref{eq: saddle problem} are
 equivalent to
 \begin{equation}\label{eq: saddle problem operators}
 \begin{aligned}
-Au-B\trans q&=F,\\
--Bu&=G.
+Au-B\trans q&=f,\\
+-Bu&=g.
 \end{aligned}
 \end{equation}
 
 We can also characterise $u$ as the solution of a constrained minimisation
 problem with~$q$ playing the role of a Lagrange multiplier.  In fact,
 \[
-\Phi(u)=\inf_{Bu+G=0}\Phi(u).
+\Phi(u)=\inf_{Bu+g=0}\Phi(u).
 \]
 To see why, define the uncontrained objective function
 \[
@@ -389,7 +389,7 @@ and likewise for any subspace~$W$ of the dual space~$H'$ we define
 Notice that $Z^{\mathrm{a}}$ is a closed subspace of~$H$, and
 ${}^{\mathrm{a}} W$ is a closed subspace of~$H'$.
 
-\begin{theorem}
+\begin{theorem}\label{thm: closed range}
 For $b$ and $B$ as above, let
 \[
 K=\ker B\subseteq V\quad\text{and}\quad H=\ker B\trans\subseteq Q.
@@ -397,11 +397,65 @@ K=\ker B\subseteq V\quad\text{and}\quad H=\ker B\trans\subseteq Q.
 The following are equivalent:
 \begin{enumerate}
 \item $\image B$ is closed in $Q'$;
-\item $\image B'$ is closed in $V'$;
+\item $\image B\trans$ is closed in $V'$;
 \item $K^{\mathrm{a}}=\image B\trans$;
 \item $H^{\mathrm{a}}=\image B$;
-\item
+\item\label{thm: closed range LB} there is a bounded linear 
+operator~$L_B:\image B\to K^\perp$ and a constant~$\beta>0$ such that
+\[
+BL_Bg=g\quad\text{and}\quad\beta\|L_Bg\|_V\le\|g\|_{Q'}
+\quad\text{for all $g\in\image B$;}
+\]
+\item there is a bounded linear 
+operator~$L_{B\trans}:\image B\trans\to H^\perp$ and a constant~$\beta>0$ 
+such that
+\[
+B\trans L_{B\trans}f=f\quad\text{and}\quad\beta\|L_{B\trans}f\|_Q\le\|f\|_{V'}
+\quad\text{for all $f\in\image B\trans$.}
+\]
 \end{enumerate}
 \end{theorem}
+\begin{corollary}
+With the same assumptions, the following are equivalent:
+\begin{enumerate}
+\item $\image B=Q'$;
+\item $\image B\trans$ is closed in~$V'$ and $H=\{0\}$;
+\item there exists $\beta>0$ such that $\|B\trans q\|_{Q'}\ge\beta\|q\|_{Q}$
+for all $q\in Q$;
+\item there is a bounded linear operator $L_B:Q'\to V$ such that
+$BL_Bg=g$ for all $g\in Q'$, with $\|L_B\|_{Q'\to V}=1/\beta$.
+\end{enumerate}
+\end{corollary}
+
+\begin{theorem}
+If $\image B=Q'$ and $a$ is coercive on~$K$, that is
+\[
+a(v,v)\ge\alpha\|v\|_V\quad\text{for all $v\in K$,}
+\]
+then for every $(f,g)\in V'\times Q'$ there is a unique 
+solution~$(u,q)\in V\times Q$ to~\eqref{eq: saddle problem}.
+\end{theorem}
+\begin{proof}
+Since $\image B$ is closed in~$Q'$, we have $L_B:\image B\to K^\perp$ as in
+part~\ref{thm: closed range LB} of \cref{thm: closed range}.  Let $u_g=L_Bg$ 
+so that $Bu_g=B(L_Bg)=g$, and observe that if $Bu=g$ then $B(u-u_g)=0$ so
+look for $u=u_0+u_g$ with $u_0=u-u_g\in K$.  If $v\in K$, then $b(v,q)=0$ 
+so $a(u,v)=f(v)$ and thus $a(u_0,v)=f(v)-a(u_g,v)$.  The existence and
+uniqueness of such a $u_0\in K$ follows at once by the Lax--Milgram Theorem.
+
+The linear functional $\ell(v)=f(v)-a(u_0+u_g,v)$ vanishes for all~$v\in K$,
+that is, $\ell\in K^{\mathrm{a}}=\image B\trans$, and hence $\ell=B\trans q$
+for some~$q\in Q$, or in other words 
+$\ell(v)=\iprod{B\trans q,v}_{V'\times V}=\iprod{Bv,q}_{Q'\times Q}=b(v,q)$.
+At the same time, $b(u,v)=\iprod{B(u_0+u_g),v}_{V'\times V}
+=\iprod{0+g,v}_{V'\times V}=g(v)$, showing that $(u,q)$ is a solution.
+
+To show uniqueness, suppose $f=0$ and $g=0$.  Since $Bu=0$ we have $u\in K$.
+Also, $b(u,q)=\iprod{B\trans q,u}=0$ because 
+$B\trans v\in\image K^{\mathrm{a}}$.  Thus, taking $v=u$ in the first 
+equation of~\eqref{eq: saddle problem} gives $a(u,u)=0$, implying $u=0$
+by the coercivity of~$a$ on~$K$.  Hence, $b(v,q)=0$ for all~$v\in V$ and
+so $B\trans q=0$.  Since $q\in H=\{0\}$ we have $q=0$.
+\end{proof}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \end{document}
