@@ -420,14 +420,14 @@ With the same assumptions, the following are equivalent:
 \begin{enumerate}
 \item $\image B=Q'$;
 \item $\image B\trans$ is closed in~$V'$ and $H=\{0\}$;
-\item there exists $\beta>0$ such that $\|B\trans q\|_{Q'}\ge\beta\|q\|_{Q}$
+\item there exists $\beta>0$ such that $\|B\trans q\|_{V'}\ge\beta\|q\|_{Q}$
 for all $q\in Q$;
 \item there is a bounded linear operator $L_B:Q'\to V$ such that
 $BL_Bg=g$ for all $g\in Q'$, with $\|L_B\|_{Q'\to V}=1/\beta$.
 \end{enumerate}
 \end{corollary}
 
-\begin{theorem}
+\begin{theorem}\label{thm: unique soln B surjective}
 If $\image B=Q'$ and $a$ is coercive on~$K$, that is
 \[
 a(v,v)\ge\alpha\|v\|_V\quad\text{for all $v\in K$,}
@@ -452,10 +452,26 @@ At the same time, $b(u,v)=\iprod{B(u_0+u_g),v}_{V'\times V}
 
 To show uniqueness, suppose $f=0$ and $g=0$.  Since $Bu=0$ we have $u\in K$.
 Also, $b(u,q)=\iprod{B\trans q,u}=0$ because 
-$B\trans v\in\image K^{\mathrm{a}}$.  Thus, taking $v=u$ in the first 
+$B\trans v\in\image B\trans=K^{\mathrm{a}}$.  Thus, taking $v=u$ in the first
 equation of~\eqref{eq: saddle problem} gives $a(u,u)=0$, implying $u=0$
 by the coercivity of~$a$ on~$K$.  Hence, $b(v,q)=0$ for all~$v\in V$ and
 so $B\trans q=0$.  Since $q\in H=\{0\}$ we have $q=0$.
 \end{proof}
+
+When $\image B$ is a proper closed subspace of~$Q'$, we still have existence
+but $q$ is no longer unique.
+
+\begin{theorem}\label{thm: solvable im B closed}
+If $\image B$ is closed in~$Q'$ and $a$ is coercive on~$K$, then for every
+$f\in V'$ and $g\in\image B$ there exists a unique $u\in V$ and a $q\in Q$
+such that $(u,q)$ is a solution to~\eqref{eq: saddle problem}.  If
+$(u,q_1)$ and $(u,q_2)$ are two such solutions, then $q_1-q_2\in H$.
+\end{theorem}
+\begin{proof}
+The existence part of the proof of \cref{thm: unique soln B surjective} goes
+through unchanged.  Assuming $f=0$~and $g=0$, the proof that $u=0$ is
+unchanged, whereas for~$q$ we can conclude only that $q\in H$.
+\end{proof}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \end{document}

@@ -5,6 +5,8 @@
 \usepackage{answers}
 \usepackage{kbordermatrix}
 \usepackage{tikz}
+\usetikzlibrary{calc,angles}
+\usepackage{tikz-cd}
 \usepackage{epstopdf}
 \usepackage[euler-digits]{eulervm}
 \usepackage{hyperref}
@@ -38,6 +40,15 @@ Partial Differential Equations}
 \newcommand{\GammaN}{\Gamma_{\mathrm{N}}}
 \newcommand{\EdgeD}{\mathcal{E}_{\mathrm{D}}}
 \newcommand{\EdgeN}{\mathcal{E}_{\mathrm{N}}}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+\newcommand{\gD}{g_{\mathrm{D}}}
+\newcommand{\gN}{g_{\mathrm{N}}}
+\newcommand{\gNh}{g_{\mathrm{N},h}}
+\renewcommand{\div}{\operatorname{div}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\RT}{\mathrm{RT}}
+\newcommand{\vecspan}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \include{which_chapters}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -51,6 +62,7 @@ Partial Differential Equations}
 \include{chap4}
 \include{chap5}
 \include{chap6}
+\include{chap7}
 \appendix
 \include{appendixA}
 \Closesolutionfile{ansfile}

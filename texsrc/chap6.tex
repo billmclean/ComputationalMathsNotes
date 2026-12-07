@@ -1,4 +1,4 @@
-\chapter{Finite elements in 2D}
+\chapter{Finite elements in 2D}\label{chap: FEM 2D}
 
 In Chapter~\ref{chap: FEM 1d} we considered a formally self-adjoint, linear, 
 second-order differential operator~\eqref{eq: L self-adjoint}.  The 2D 
@@ -13,9 +13,9 @@ equivalent has the form
 \end{equation}
 where the coefficients $a$~and $c$ must be smooth functions of $x$~and $y$, and 
 there is a constant~$a_{\min}$ such that
-\[
+\begin{equation}\label{eq: amin 2D}
 a(x,y)\ge a_{\min}>0\quad\text{for $(x,y)\in\Omega$,}
-\]
+\end{equation}
 ensuring that $\mathcal{L}$ is \emph{uniformly elliptic}.  Here, as in 
 Chapter~\ref{chap: finite diff 2d}, $\Omega$ is a bounded open subset 
 of~$\mathbb{R}^2$ with a piecewise smooth boundary~$\Gamma=\partial\Omega$, but 
@@ -1024,9 +1024,7 @@ that $\iprod{e_h,u_h-w}_{\mathcal{L}}=0$ so, by the Cauchy--Schwarz inequality,
 \]
 which implies the desired inequality.
 \end{proof}
-
-
-
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{Exercises}
 
 \exercise
