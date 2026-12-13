@@ -15,7 +15,7 @@ may then be written as
 \begin{equation}\label{eq: mixed bc flux}
 \begin{aligned}
 u&=\gD&&\text{on $\GammaD$,}\\
--a\bs{q}\cdot\bs{n}&=\gN&&\text{on $\GammaN$.}
+-\bs{q}\cdot\bs{n}&=\gN&&\text{on $\GammaN$.}
 \end{aligned}
 \end{equation}
 
@@ -51,189 +51,613 @@ Here, to obtain the second equation we simply multiplied the
 second equation in~\eqref{eq: mixed formulation} by a scalar test
 function~$w:\overline{\Omega}\to\mathbb{R}$ and integrated over~$\Omega$.
 In addition to~\eqref{eq: mixed weak} we have to explicitly enforce the
-Neumann boundary condition $a\bs{v}\cdot\bs{n}=\gN$ on~$\GammaN$, whereas
+Neumann boundary condition $\bs{v}\cdot\bs{n}=\gN$ on~$\GammaN$, whereas
 the Dirichlet condition $u=\gD$ on~$\GammaD$ is enforced weakly via
 the integral term on the right of the first equation
 in~\eqref{eq: mixed weak}. Thus, essential and natural
 boundary conditions are reversed in comparison to their roles in the
 original weak formulation~\eqref{eq: Lu=f weak 2d}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Trace operators}
-
-This section addresses some technical complications that we were able to
-sidestep in \cref{chap: FEM 2D} but that will be unavoidable in what follows.
-To begin with, assume simply that $\Omega$ is an open subset of~$\mathbb{R}^d$.
-
-Recall that the \emph{support} of a function~$f:\Omega\to\mathbb{R}$ is the
-closure of the set~$\{\,\bs{x}\in\Omega:f(\bs{x})\ne0\,\}$.  We denote this
-closed set by~$\supp f$. Let $\mathcal{D}(\Omega)$ denote the space of
-$C^\infty$ functions $\varphi:\Omega\to\mathbb{R}$ with \emph{compact support}
-in~$\Omega$, that is, $\supp\varphi$ is a compact subset of~$\Omega$.  Since
-$\Omega$ is open, there is a $\delta>0$ such that $|\bs{x}-\bs{y}|>\delta$ if
-$\varphi(\bs{x})\ne0$ and $\bs{y}\in\partial\Omega$, so $\varphi$ must vanish
-on a neighbourhood of~$\partial\Omega$.
-
-We say that $f:\Omega\to\mathbb{R}$ is \emph{locally integrable} if
-$\int_K|f|<\infty$ for every compact set~$K\subseteq\Omega$.  In this case,
-$\int_\Omega f\varphi$ exists and is finite for every
-$\varphi\in\mathcal{D}(\Omega)$.  If a second locally integrable
-function~$g:\Omega\to\mathbb{R}$ satisfies
-\[
-\int_\Omega g\varphi=-\int_\Omega f\partial_j\,\varphi
-\quad\text{for all $\varphi\in\mathcal{D}(\Omega)$,}
-\]
-then we say that $g$ is a \emph{weak partial derivative} of~$f$ with respect
-to~$x_j$, and write
-\[
-\partial_jf=g.
-\]
-If such a $g$ exists, then it is unique.  To see why, suppose that $g_1$ and
-$g_2$ are weak partial derivatives of~$f$ with respect to~$x_j$, and observe
-that
-\[
-\int_\Omega(g_1-g_2)\varphi=0
-    \quad\text{for all $\varphi\in\mathcal{D}(\Omega)$,}
-\]
-implying that $(g_1-g_2)(\bs{x})=0$ for (almost) all $\bs{x}\in\Omega$;
-see Exercise~??.
-
-We define the \emph{Sobolev space} of order~$1$ on~$\Omega$ by
-\[
-H^1(\Omega)=\{\,u\in L_2(\Omega):
-    \text{$\partial_ju\in L_2(\Omega)$ for $1\le j \le d$}\,\}.
-\]
-Using properties of the Lebesgue integral, one can prove that $H^1(\Omega)$
-is a Hilbert space with respect to the inner product
-\[
-\iprod{u,v}_{H^1(\Omega)}=\iprod{u,v}_{L_2(\Omega)}
-    +\sum_{j=1}^d\iprod{\partial_ju,\partial_jv}_{L_2(\Omega)}
-    =\int_\Omega uv+\sum_{j=1}^d\int_\Omega\partial_ju \partial_jv.
-\]
-
-For $0<s<1$, we define the fractional order Sobolev space~$H^s(\Omega)$
-to consist of those~$u\in L_2(\Omega)$ for which the following seminorm is
-finite:
-\[
-[u]_{H^s(\Omega)}=\biggl(\int_{\bs{x}\in\Omega}
-    \int_{\bs{y}\in\Omega}\frac{[u(\bs{x})-u(\bs{y})]^2}{%
-|\bs{x}-\bs{y}|^{d+2s}}\biggr)^{1/2}.
-\]
-The inner product
-\[
-\iprod{u,v}_{H^s(\Omega)}=\iprod{u,v}_{L_2(\Omega)}
-    +\int_{\bs{x}\in\Omega}\int_{\bs{y}\in\Omega}
-\frac{[u(\bs{x})-u(\bs{y})][v(\bs{x})-v(\bs{y})]}{|\bs{x}-\bs{y}|^{d+2s}}
-\]
-makes $H^s(\Omega)$ into a Hilbert space with
-a norm given by $\|u\|_{H^2(\Omega)}^2=\|u\|_{L_2(\Omega)}^2
-+[u]_{H^s(\Omega)]}^2$.  It can be shown (Exercise~??) that there is a
-constant~$C_s$ for which
-\[
-[u]_{H^s(\Omega)}^2\le C_s\sum_{j=1}^d\|\partial_j u\|_{L_2(\Omega)}^2
-\quad\text{for all $u\in H^1(\Omega)$ and $0<s<1$.}
-\]
-Thus,
-\[
-H^1(\Omega)\subseteq H^s(\Omega)\subseteq L_2(\Omega)\quad\text{for $0<s<1$.}
-\]
-
-A function~$u\in L_2(\Omega)$ is actually not a single function, but
-rather an equivalence class of functions, any two of which must be equal almost
-everywhere, that is, except on a set of measure zero.  Thus, in general it is
-not possible to assign meaningful boundary values to~$u$.  However, we will
-now explain how $u$ can be assigned values on~$\partial\Omega$ if
-$u\in H^1(\Omega)$ and if $\partial\Omega$ is locally the graph of a Lipschitz
-function.  The following definition makes the latter concept precise.  Recall
-that a \emph{rigid motion} is an affine transformation~$\bs{F}_j(\bs{x})
-=\bs{x}\mapsto\bs{R}\bs{x}+\bs{a}$ where $\bs{R}$ is a rotation (that is,
-an orthogonal matrix).
-
-\begin{definition}
-A bounded open set~$\Omega\subseteq\mathbb{R}^d$ is a \emph{Lipschitz domain}
-if, for some integer~$m\ge1$, there exist for~$1\le j\le m$,
-\begin{itemize}
-\item $U_j=V_j\times(-h_j,h_j)$ for an open set $V_j\subseteq\mathbb{R}^{d-1}$
-and $h_j>0$,
-\item a rigid motion~$\bs{F}_j:\mathbb{R}^d\to\mathbb{R}^d$,
-\item a Lipschitz function $\zeta_j:V_j\to(-h_j,h_j)$,
-\end{itemize}
-such that
-\[
-\partial\Omega\subseteq\bigcup_{j=1}^m \bs{F}_j(U_j)
-\]
-and
-\[
-\Omega\cap\bs{F}_j(U_j)=\{\,\bs{F}_j(\bs{x}):
-\text{$x_d<\zeta(\bs{x}')$ and $\bs{x}'\in V_j$}\,\}.
-\]
-\end{definition}
-
-For such an~$\Omega$, it follows that
-\[
-\partial\Omega\cap\bs{F}_j(U_j)=\{\,\bs{F}_j(\bs{x}):
-\text{$x_d=\zeta(\bs{x}')$ and $\bs{x}'\in V_j$}\,\},
-\]
-so that, in a neighbourhood of any point on the boundary, $\partial\Omega$ is
-the graph of a Lipschitz function in a rotated and translated coordinate
-system.  Because $\zeta_j$ is Lipschitz, its partial
-derivative~$\partial_j\zeta$ exists almost everywhere in~$V_j$ and is bounded
-by the Lipschitz constant for~$\zeta$. Using this fact, one can define
-$H^s(\partial\Omega)$ in terms of the spaces~$H^s(V_j)$ and a partition of
-unity for~$\partial\Omega$.  Furthermore, different choices for $U_j$,
-$\bs{F}_j$, $\zeta_j$ etc. result in equivalent norms for the same
-space~$H^s(\partial\Omega)$.
-
-\begin{theorem}
-If $\Omega$ is a Lipschitz domain, then there exists a unique bounded linear
-operator
-\[
-\gamma:H^1(\Omega)\to H^{1/2}(\partial\Omega)
-\]
-such that
-\[
-\gamma u=u|_{\partial\Omega}
-\quad\text{for any continuous function~$u:\overline{\Omega}\to\mathbb{R}$.}
-\]
-Furthermore, $\gamma$ has a bounded right inverse, that is, there exists a
-bounded linear operator
-$\eta:H^{1/2}(\partial\Omega)\to H^1(\Omega)$ such that
-\[
-\gamma\eta v=v\quad\text{for all $v\in H^{1/2}(\partial\Omega)$.}
-\]
-\end{theorem}
-
-We call $\gamma u$ the \emph{trace} of~$u$ on~$\partial\Omega$, and say that
-$\gamma$ is a \emph{trace operator}.
-
-
-Suppose that
-\[
-\partial\Omega=\GammaD\cup\Pi\cup\GammaN,
-\]
-where $\GammaD$ and $\GammaN$ are relatively open subsets of~$\partial\Omega$
-and $\Pi$ is locally the graph of a Lipschitz function of $d-2$~variables.
-In this case, it can be shown that
-\[
-H^s(\GammaD)=\{\,U|_{\GammaD}:U\in H^s(\partial\Omega)\,\},
-\]
-and that $\|u\|_{H^s(\GammaD)}$ is equivalent to
-$\inf\{\,\|U\|_{H^s(\partial\Omega)}:
-\text{$u=U|_\Gamma$ and $U\in H^s(\partial\Omega)$}\,\}$.  The
-\emph{dual space} of a Hilbert space~$H$ is the space of continuous linear
-functionals on~$H$.  Denoted by~$H'$, the dual space is itself a Hilbert space
-whose norm satisfies
-\[
-\|f\|_{H'}=\sup_{0\le u\in H}\frac{\iprod{f,u}_{H'\times H}}{\|u\|_H},
-\]
-where the \emph{dual pairing} $\iprod{f,u}_{H'\times H}$ is used to denote the
-value~$f(u)\in\mathbb{R}$ of the functional~$f$ acting on~$u$.
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Raviart--Thomas elements}
+
+Let $L_2(\Omega)^2$ denote the space of square-integrable vector fields
+on~$\Omega$, with the obvious norm
+\[
+\|\bs{v}\|=\|\bs{v}\|_{L_2(\Omega)^2}
+    =\biggl(\int_\Omega|\bs{v}|^2\biggr)^{1/2},
+\]
+where $|\bs{v}|^2=|v_1|^2+|v_2|^2$. We then introduce the space
+\[
+H(\div,\Omega)=\{\,\bs{v}\in L_2(\Omega)^2:
+    \div\bs{v}\in L_2(\Omega)\,\},
+\]
+that is, $\bs{v}\in H(\div,\Omega)$ iff both $\bs{v}$~and
+$\div\bs{v}=\nabla\cdot\bs{v}$ are square integrable on~$\Omega$.  The
+norm for this space is then given by
+\[
+\|\bs{v}\|_{H(\div,\Omega)}^2=\|\bs{v}\|^2+\|\div\bs{v}\|^2.
+\]
+The assumption~\eqref{eq: amin 2D} ensures that $1/a$ is bounded on~$\Omega$,
+so if
+\[
+\bs{q}\in H(\div,\Omega),\quad v\in H(\div,\Omega),\quad
+u\in L_2(\Omega),\quad w\in L_2(\Omega),\quad f\in L_2(\Omega),
+\]
+then all five integrals over~$\Omega$ in~\eqref{eq: mixed weak} exist and
+are finite.  The integral over~$\GammaD$ will be finite provided
+$\gD=g|_{\GammaD}$ for a function~$g\in H^1(\Omega)$.  In fact, the
+identity~\eqref{eq: nabla u dot v} shows that in this case,
+\begin{equation}\label{eq: gD weak}
+\int_{\GammaD}\gD\,\bs{v}\cdot\bs{n}
+    =\int_\Omega(\nabla g)\cdot\bs{v}+\int_\Omega g\,\nabla\cdot\bs{v}.
+\end{equation}
+In general, the Neumann boundary condition is to be understood via the identity
+\[
+\int_{\partial\Omega}(\bs{q}\cdot\bs{n})\varphi
+=\int_{\partial\Omega}(\varphi\bs{q})\cdot\bs{n}
+=\int_\Omega\nabla\cdot(\varphi\bs{q})
+=\int_\Omega\bs{q}\cdot\nabla\varphi+\int_\Omega(\nabla\cdot\bs{q})\varphi,
+\]
+that is, we interpret $\bs{q}\cdot\bs{n}=\gN$ to mean that
+\[
+\int_{\GammaN}\gN\varphi
+=\int_\Omega\bs{q}\cdot\nabla\varphi+\int_\Omega(\nabla\cdot\bs{q})\varphi
+\quad\text{provided $\varphi=0$ on $\GammaD$.}
+\]
+It follows that
+\begin{equation}\label{eq: gN weak}
+\biggl|\int_{\GammaN}\gN\varphi\biggr|
+    \le\|\bs{q}\|_{H(\div,\Omega)}\|\varphi\|_{H^1(\Omega)}.
+\end{equation}
+
+To state the weak formulation~\eqref{eq: mixed weak} more abstractly, define
+\begin{align*}
+V(g)&=\{\,\bs{v}\in H(\div,\Omega):
+    \text{$\bs{v}\cdot\bs{n}=g$ on $\GammaN$}\,\},\\
+V=V(0)&=\{\,\bs{v}\in H(\div,\Omega):
+    \text{$\bs{v}\cdot\bs{n}=0$ on $\GammaN$}\,\},\\
+W&=L_2(\Omega),
+\end{align*}
+together with the bilinear forms
+\[
+\mathsf{a}(\bs{q},\bs{v})=\int_\Omega\frac{\bs{q}\cdot\bs{v}}{a},\qquad
+\mathsf{b}(\bs{q},w)=\int_\Omega(\nabla\cdot q)w,\qquad
+\mathsf{c}(u,w)=\int_\Omega cuw,
+\]
+and the pairings
+\[
+\iprod{f,w}_\Omega=\int_\Omega fw\quad\text{and}\quad
+\iprod{\gD,\bs{v}}_{\GammaD}=\int_{\GammaD}\gD\,\bs{v}\cdot\bs{n}.
+\]
+Our weak solution $(\bs{q},u)\in V(\gN)\times W$ must satisfy
+\begin{equation}\label{eq: mixed weak abstract}
+\begin{aligned}
+\mathsf{a}(\bs{q},\bs{v})-\mathsf{b}(\bs{v},u)&=-\iprod{\gD,\bs{v}}_{\GammaD}
+&&\text{for all $\bs{v}\in V$,}\\
+b(\bs{q},w)+c(u,w)&=\iprod{f,w}_\Omega&&\text{for all $w\in W$.}
+\end{aligned}
+\end{equation}
+
+To obtain a finite element approximation~$(\bs{q}_h,u_h)$ to $(\bs{q},u)$, we
+suppose now that $\Omega$ is a polygon with a conforming
+triangulation~$\mathcal{T}$ having edges~$\mathcal{E}$.  Assume that this
+triangulation is aligned with the decomposition of $\partial_\Omega$ into
+$\GammaD$~and $\GammaN$ (so no edge lies partially in both). Let
+\[
+\Eint=\{\,E\in\mathcal{E}: E\subseteq\Omega\,\}
+\quad\text{and}\quad
+\Ebdry=\{\,E\in\mathcal{E}: E\subseteq\partial\Omega\,\}
+\]
+denote the sets of interior and boundary edges, respectively.
+On each element~$K\in\mathcal{T}$, the components
+of the vector field~$\bs{q}_h$ will be polynomials, and we must now determine
+what constraint across each edge~$E\in\Eint$ ensures that $\bs{q}_h\in
+H(\div,\Omega)$.  Choose an orientation for each interior edge, and orient each
+boundary edge consistent with the usual
+counterclockwise orientation of~$\partial\Omega$.
+ and for each interior edge~$E\in\Eint$ let
+$K^+=K^+_E$~and $K^-=K^-_E$ denote the two elements incident to~$E$, with $K^-$
+on the left of~$E$. For a boundary
+edge~$E\in\Ebdry$, an element $K^-=K^-_E$ will be incident on the left, but
+there will be no element on the right.  For all $E\in\mathcal{E}$, we let
+$\bs{n}_E$ denote the unit normal for~$E$ pointing away from~$K^-$ and
+towards~$K^+$. Thus, if $\bs{n}_K$ denotes the outward unit normal
+to~$K$ on~$\partial K$, then
+\[
+\bs{n}_E=\bs{n}_{K^-}=-\bs{n}_{K^+}\quad\text{on $E$, for $K^\pm=K^\pm_E$.}
+\]
+
+\begin{figure}
+\caption{An edge~$E$ and its incident elements~$K^\pm=K^\pm_E$.}
+\label{fig: E Kpm}
+\begin{center}
+\begin{tikzpicture}
+%\draw[help lines] grid (8,4);
+\coordinate (A1) at (1,1);
+\coordinate (A2) at (4,0);
+\coordinate (A3) at (3,4);
+\coordinate (A4) at (7,2);
+\coordinate (P) at ($(A2)!1/2!(A3)$);
+\draw (A2) -- (A1) -- (A3);
+\draw (A2) -- (A4) -- (A3);
+\draw[blue] (A2) -- (A3);
+\node[blue, left] at ($(A2)!2/3!(A3)$) {$E$};
+\draw[->,red] (P) -- ($(P)!1.0cm!-90:(A3)$) node[right] {$\bs{n}_E$};
+\node at (2.5, 1.5) {$K^-$};
+\node at (5, 1.5) {$K^+$};
+\node[left] at (A1) {$\bs{a}^-_E$};
+\node[right] at (A4) {$\bs{a}^+_E$};
+\end{tikzpicture}
+\end{center}
+\end{figure}
+
+\begin{lemma}\label{lem: H div local}
+Let $\bs{v}\in L_2(\Omega)$ and denote its restriction to
+an element~$K\in\mathcal{T}$ by $\bs{v}_K=\bs{v}|_K$.  If
+$\bs{v}_K\in H^1(K)^2$ for every~$K\in\mathcal{T}_h$, then a
+necessary and sufficient condition for~$\bs{v}\in H(\div,\Omega)$ is that the
+normal component of~$\bs{v}$ be continuous across every interior
+edge~$E\in\Eint$.
+\end{lemma}
+\begin{proof}
+Define $g\in L_2(\Omega)$ by
+\[
+g(\bs{x})=\nabla\cdot\bs{v}_K(\bs{x})\quad\text{for $\bs{x}\in K$,}
+\]
+and let $\varphi$ be a $C^\infty$ function with compact support in~$\Omega$.
+We can apply the identity~\eqref{eq: nabla u dot v} over~$K$ with $\varphi$ in
+place of~$u$, so that
+\begin{equation}\label{eq: H div local 1}
+\int_K\bs{v}_K\cdot\nabla\varphi
+    =\int_{\partial K}(\bs{v}_K\cdot\bs{n}_K)\varphi-\int_Kg\varphi.
+\end{equation}
+Summing over~$K\in\mathcal{T}$ gives
+\[
+\int_\Omega\bs{v}\cdot\nabla\varphi
+    =\sum_{K\in\mathcal{T}}\int_{\partial K}(\bs{v}_K\cdot\bs{n}_K)\varphi
+    -\int_\Omega g\varphi,
+\]
+with
+\begin{equation}\label{eq: H div local 2}
+\int_{\partial K}(\bs{v}_K\cdot\bs{n}_K)\varphi
+    =\sum_{E\subseteq\partial K}\sigma_{K,E}
+    \int_E(\bs{v}_K\cdot\bs{n}_E)\varphi
+\quad\text{where}\quad\sigma_{K,E}=\begin{cases}
+    +1&\text{if $K=K^-_E$,}\\
+    -1&\text{if $K=K^+_E$.}
+\end{cases}
+\end{equation}
+Since $\varphi$ vanishes on~$\partial\Omega$, if $E\in\Ebdry$ then
+$\int_E(\bs{v}_K\cdot\bs{n}_E)\varphi=0$.  Therefore,
+\begin{align*}
+\sum_{K\in\mathcal{T}}\int_{\partial K}(\bs{v}_K\cdot\bs{n}_K)\varphi
+&=\sum_{E\in\Eint}\biggl(
+\sigma_{K^+_E,E}\int_E(\bs{v}_{K^+_E}\cdot\bs{n}_E)\varphi
++\sigma_{K^-_E,E}\int_E(\bs{v}_{K^-_E}\cdot\bs{n}_E)\varphi\biggr)\\
+&=\sum_{E\in\Eint}\int_E\bigl(\bs{v}_{K^-_E}\cdot\bs{n}_E
+    -\bs{v}_{K^+_E}\cdot\bs{n}_E\bigr)\varphi,
+\end{align*}
+showing that
+\[
+\int_\Omega\bs{v}\cdot\nabla\varphi=-\int_\Omega g\varphi
+\]
+iff $\bs{v}_{K^-_E}\cdot\bs{n}_E=\bs{v}_{K^+_E}\cdot\bs{n}_E$ on~$E$ for every
+$E\in\Eint$.
+\end{proof}
+
+The foregoing proof involves a subtle technical issue.  For the
+step~\eqref{eq: H div local 1}, it suffices that $\bs{v}_K$~and
+$\nabla\cdot\bs{v}_K$ are square integrable on~$K$, provided the normal
+trace~$\bs{v}_K\cdot\bs{n}_K$ is interpreted as a
+function (really a distribution) in~$H^{-1/2}(\partial K)$.  However,
+$\int_E(\bs{v}_K\cdot\bs{n}_K)\varphi$ will then make sense only if
+$\varphi\in\Htilde^{1/2}(E)$, in which case $\varphi$ must vanish on the other
+two edges in~$\partial K$.  For a general $\varphi$, the integral
+over~$\partial K$ can be broken up into the sum of integrals over the separate
+edges provided each restriction~$(\bs{v}_K\cdot\bs{n}_K)|_E$ belongs
+to~$\Htilde^{-1/2}(E)$.  By the trace theorem, our assumption
+$\bs{v}_K\in H^1(K)$ implies that
+$\bs{v}_K\cdot\bs{n}_K\in H^{1/2}(\partial K)$, and in particular that
+$\bs{v}_K\cdot\bs{n}_K$ is a square integrable function on~$\partial K$,
+ensuring \eqref{eq: H div local 2} is permissible.
+
+\begin{figure}
+\caption{Unit normals and perpendicular heights for a triangular element.}
+\label{fig: triangle notations}
+\begin{center}
+\begin{tikzpicture}[scale=2.0]
+\pgfmathsetmacro{\nl}{0.5};
+\coordinate (A1) at (1, 0);
+\coordinate (A2) at (0, 1);
+\coordinate (A3) at (-0.5, -0.25);
+\node at ($1/3*(A1) + 1/3*(A2) + 1/3*(A3)$) {$K$};
+\fill (A1) circle(0.5pt);
+\fill (A2) circle(0.5pt);
+\fill (A3) circle(0.5pt);
+\node[right] at (A1) {$\bs{a}_1$};
+\node[above] at (A2) {$\bs{a}_2$};
+\node[below left] at (A3) {$\bs{a}_3$};
+\path[draw] (A1) -- (A2) -- (A3) -- cycle;
+\coordinate (M1) at ($(A2)!0.5!(A3)$);
+\draw[->] (M1) -- ($(M1)!\nl cm!-90:(A3)$) node[left] {$\bs{n}_1$};
+\coordinate (M2) at ($(A3)!0.5!(A1)$);
+\draw[->] (M2) -- ($(M2)!\nl cm!-90:(A1)$) node[below right] {$\bs{n}_2$};
+\coordinate (M3) at ($(A1)!0.5!(A2)$);
+\draw[->] (M3) -- ($(M3)!\nl cm!-90:(A2)$) node[above right] {$\bs{n}_3$};
+\begin{scope}[shift={(-1.8,-2)}]
+\coordinate (A1) at (1, 0);
+\coordinate (A2) at (0, 1);
+\coordinate (A3) at (-0.5, -0.25);
+\path[draw] (A3) -- (A1) -- (A2);
+\path[draw, blue] (A2) -- (A3);
+\node[left, blue] at ($(A2)!0.5!(A3)$) {$E_1$};
+\coordinate (P1) at ($(A2)!(A1)!(A3)$);
+\draw[red] (A1) -- (P1);
+\pic[draw, red, angle radius=2mm] {right angle = A2--P1--A1};
+\node[below,red] at ($(A1)!0.7!(P1)$) {$h_1$};
+\end{scope}
+\begin{scope}[shift={(0,-2)}]
+\coordinate (A1) at (1, 0);
+\coordinate (A2) at (0, 1);
+\coordinate (A3) at (-0.5, -0.25);
+\path[draw] (A1) -- (A2) -- (A3);
+\path[draw, blue] (A3) -- (A1);
+\node[below, blue] at ($(A3)!0.5!(A1)$) {$E_2$};
+\coordinate (P2) at ($(A3)!(A2)!(A1)$);
+\draw[red] (A2) -- (P2);
+\pic[draw, red, angle radius=2mm] {right angle = A3--P2--A2};
+\node[right,red] at ($(A2)!0.6!(P2)$) {$h_2$};
+\end{scope}
+\begin{scope}[shift={(1.8,-2)}]
+\coordinate (A1) at (1, 0);
+\coordinate (A2) at (0, 1);
+\coordinate (A3) at (-0.5, -0.25);
+\path[draw] (A2) -- (A3) -- (A1);
+\path[draw, blue] (A1) -- (A2);
+\node[above right, blue] at ($(A1)!0.5!(A2)$) {$E_3$};
+\coordinate (P3) at ($(A1)!(A3)!(A2)$);
+\draw[red] (A3) -- (P3);
+\pic[draw, red, angle radius=2mm] {right angle = A1--P3--A3};
+\node[below right,red] at ($(A3)!0.6!(P3)$) {$h_3$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{figure}
+
+We now fix an inviducal element~$K\in\mathcal{T}$ with verctices
+$\bs{a}_1$, $\bs{a}_2$, $\bs{a}_3$.  Let $E_j$ denote the edge
+opposite~$\bs{a}_j$, and $\bs{n}_j$ the outward unit normal along~$E_j$,
+with $h_j$ the perpendicular height of~$\bs{a}_j$ above~$E_j$; see
+\cref{fig: triangle notations}. We define a vector
+field~$\bs{\psi}_j=\bs{\psi}^K_j:K\to\mathbb{R}^2$ by
+\begin{equation}\label{eq: psi RT}
+\bs{\psi}_j(\bs{x})=\frac{\bs{x}-\bs{a}_j}{h_j\len(E_j)}
+\quad\text{for $j\in\{1,2,3\}$,}
+\end{equation}
+and note that
+\begin{equation}\label{eq: psi dot n}
+\bs{\psi}_j(\bs{x})\cdot\bs{n}_j
+    =\frac{1}{\len(F_j)}\quad\text{for $\bs{x}\in E_j$,}
+\end{equation}
+because $(\bs{x}-\bs{a}_j)\cdot\bs{n}_j=h_j$ for~$\bs{x}\in E_j$.
+
+\begin{figure}
+\caption{The vector field $\bs{\phi}_E$.}\label{fig: phi E}
+\begin{center}
+\begin{tikzpicture}
+%\draw[help lines] grid (8,3);
+\pgfmathsetmacro{\scl}{0.5};
+\coordinate (A1) at (1,1);
+\coordinate (A2) at (4,0);
+\coordinate (A3) at (3,3);
+\coordinate (A4) at (7,2);
+\draw[fill,blue!20] (A1) -- (A2) -- (A3);
+\draw[fill,blue!20] (A4) -- (A3) -- (A2);
+\draw[thick] (A2) -- (A1) -- (A3);
+\draw[thick] (A2) -- (A4) -- (A3);
+\draw[thick,blue] (A2) -- (A3);
+%\node[left] at (A1) {$\bs{a}^{K^-}_i$};
+%\node[right] at (A4) {$\bs{a}^{K^+}_j$};
+\coordinate (P1) at ($2/3*(A1) + 1/6*(A2) + 1/6*(A3)$);
+\coordinate (D1) at ($(P1) - (A1)$);
+\draw[->,red] (P1) -- ($(P1) + \scl*(D1)$);
+\coordinate (P2) at ($1/3*(A1) + 1/2*(A2) + 1/6*(A3)$);
+\coordinate (D2) at ($(P2) - (A1)$);
+\draw[->,red] (P2) -- ($(P2) + \scl*(D2)$);
+\coordinate (P3) at ($1/3*(A1) + 1/6*(A2) + 1/2*(A3)$);
+\coordinate (D3) at ($(P3) - (A1)$);
+\draw[->,red] (P3) -- ($(P3) + \scl*(D3)$);
+\coordinate (P4) at ($2/3*(A4) + 1/6*(A3) + 1/6*(A2)$);
+\coordinate (D4) at ($(A4) - (P4)$);
+\draw[->,red] (P4) -- ($(P4) + \scl*(D4)$);
+\coordinate (P5) at ($1/3*(A4) + 1/6*(A3) + 1/2*(A2)$);
+\coordinate (D5) at ($(A4) - (P5)$);
+\draw[->,red] (P5) -- ($(P5) + \scl*(D5)$);
+\coordinate (P6) at ($1/3*(A4) + 1/2*(A3) + 1/6*(A2)$);
+\coordinate (D6) at ($(A4) - (P6)$);
+\draw[->,red] (P6) -- ($(P6) + \scl*(D6)$);
+\coordinate (P7) at ($1/6*(A1) + 1/2*(A3) + 1/3*(A2)$);
+\coordinate (D7) at ($(P7) - (A1)$);
+\draw[->,red] (P7) -- ($(P7) + \scl*(D7)$);
+\coordinate (P8) at ($1/6*(A1) + 1/3*(A3) + 1/2*(A2)$);
+\coordinate (D8) at ($(P8) - (A1)$);
+\draw[->,red] (P8) -- ($(P8) + \scl*(D8)$);
+\coordinate (P9) at ($1/6*(A4) + 5/12*(A3) + 5/12*(A2)$);
+\coordinate (D9) at ($(A4) - (P9)$);
+\draw[->,red] (P9) -- ($(P9) + \scl*(D9)$);
+\end{tikzpicture}
+\end{center}
+\end{figure}
+
+Given an interior edge~$E\in\Eint$, let $\bs{a}^\pm_E$ denote the vertex
+opposite~$E$ in the incident triangle~$K^\pm_E$ as illustrated
+in~\cref{fig: E Kpm}. We then associate with~$E$ the
+vector field $\bs{\phi}_E:\Omega\to\mathbb{R}^2$ defined by
+\[
+\bs{\phi}_E(\bs{x})=\begin{cases}
+    \bs{\psi}^{K^-}_i&\text{if $\bs{x}\in K^-$ and $E=E^{K^-}_i$,}\\
+    -\bs{\psi}^{K^-}_j&\text{if $\bs{x}\in K^+$ and $E=E^{K^+}_j$,}\\
+    \bs{0}&\text{otherwise.}
+\end{cases}
+\]
+Thus, the support of~$\bs{\phi}_E$ is $K^+\cup E\cup K^-$, shown as the
+shaded diamond in \cref{fig: phi E}.  Notice $\bs{\phi}_E$ is parallel to each
+of the four sides of this diamond, and therefore the normal component
+of~$\bs{\phi}_E$ is zero there.  Furthermore, we see from~\eqref{eq: psi dot n}
+that the normal component of~$\bs{\phi}_E$ is continuous across~$E$, with
+\begin{equation}\label{eq: phi E dot n}
+\bs{\phi}_E(\bs{x})\cdot\bs{n}_E=\frac{1}{\len(E)}\quad\text{for $\bs{x}\in E$.}
+\end{equation}
+For a boundary edge~$E\in\Ebdry$, the support of~$\bs{\phi}_E$ is~$K^-_E$,
+since only this edge is incident with~$E$ (there is no $K^+_E$).
+Notice \eqref{eq: phi E dot n} holds also in this case,
+and the normal component of~$\bs{\phi}_E$ is
+continuous across all interior edges in~$\mathcal{T}$.  Thus,
+$\bs{\phi}_E\in H(\div,\Omega)$ for all~$E\in\mathcal{E}$.
+To see why the $\bs{\phi}_E$ are linearly independent, it suffices to observe
+that \eqref{eq: phi E dot n} implies
+\begin{equation}\label{eq: phi delta EE'}
+\int_{E'}\bs{\phi}_E\cdot\bs{n}_E=\delta_{EE'}
+    \quad\text{for $E$, $E'\in\mathcal{E}$.}
+\end{equation}
+The \emph{lowest-order Raviart--Thomas space} is defined by
+\[
+\RT_0(\mathcal{T})=\vecspan\{\,\bs{\phi}_E:E\in\mathcal{E}\,\}.
+\]
+
+If $\bs{v}\in\RT_0(\mathcal{T})$, then $\bs{v}\cdot\bs{n}$ is constant on
+each boundary edge of the triangulation~$\mathcal{T}$.  Thus, for any
+piecewise-constant function~$g:\GammaN\to\mathbb{R}$ we can define
+\[
+V_h(g)=\{\,\bs{v}\in\RT_0(\mathcal{T}):
+    \text{$\bs{v}\cdot\bs{n}=g$ on~$\GammaN$}\,\}
+\quad\text{and}\quad V_h=V_h(0).
+\]
+In particular, we choose a piecewise-constant function~$\gNh$ such that
+\[
+\gNh(\bs{x})\approx\gN(\bs{x})\quad\text{for $\bs{x}\in\GammaN$},
+\]
+for example, by letting $\gNh(\bs{x})=\gN(\bs{x}_E)$ when $E\subseteq\GammaN$,
+where $x_E$ is the midpoint of~$E$.
+
+To approximate~$u$, we define
+\[
+\mu_K(\bs{x})=\begin{cases}
+    1&\text{for $\bs{x}\in K$,}\\
+    0&\text{otherwise,}
+\end{cases}
+\]
+for each~$K\in\mathcal{T}$, leading to the piecewise-constant space
+\[
+W_h=\vecspan\{\,\mu_K:K\in\mathcal{T}\,\}.
+\]
+The $\mu_K$ are linearly independent with
+\begin{equation}\label{eq: mu delta KK'}
+\mu_K(\bs{x}_{K'})=\delta_{KK'}
+\quad\text{for all $K$, $K'\in\mathcal{T}$,}
+\end{equation}
+where $\bs{x}_K$ denotes the centroid of~$K$.
+
+The \emph{mixed finite element solution} $(\bs{q}_h,u_h)\in V_h(\gNh)\times W_h$
+is now defined in the obvious way, based on the weak
+formulation~\eqref{eq: mixed weak}:
+\begin{equation}\label{eq: mixed FEM defn}
+\begin{aligned}
+\int_\Omega\frac{\bs{q}_h\cdot\bs{v}}{a}-\int_\Omega u_h\,\nabla\cdot\bs{v}
+    &=-\int_{\GammaD}\gD\,\bs{v}\cdot\bs{n}
+    &&\text{for all $\bs{v}\in V_h$,}\\
+\int_\Omega\nabla\cdot\bs{q}_h\,w+\int_\Omega cu_hw&=\int_\Omega fw
+    &&\text{for all $w\in W_h$.}
+\end{aligned}
+\end{equation}
+It follows from \eqref{eq: phi delta EE'}~and \eqref{eq: mu delta KK'} that
+\begin{equation}\label{eq: qh uh expansions}
+\begin{aligned}
+\bs{q}_h(\bs{x})&=\sum_{E\in\mathcal{E}}Q_E\bs{\phi}_E(\bs{x})
+    &&\text{where $Q_E=\int_E\bs{q}_h\cdot\bs{n}_E$,}\\
+u_h(\bs{x})&=\sum_{K\in\mathcal{T}}U_K\mu_K(\bs{x})
+    &&\text{where $U_K=u_h(\bs{x}_K)$,}
+\end{aligned}
+\end{equation}
+or equivalently, based on~\eqref{eq: mixed weak abstract},
+\begin{equation}
+\begin{aligned}
+\mathsf{a}(\bs{q}_h,\bs{v})-\mathsf{b}(\bs{v},u)
+    &=-\iprod{\gD,\bs{v}}_{\GammaD}&&\text{for all $\bs{v}\in V_0$,}\\
+\mathsf{b}(\bs{q}_h,w)+\mathsf{c}(u_h,w)&=\iprod{f,w}_\Omega
+    &&\text{for all $w\in W_h$.}
+\end{aligned}
+\end{equation}
+
+Denote the set of boundary edges in~$\GammaN$ by
+\[
+\mathcal{E}\fix=\{\,E\in\Ebdry:E\subseteq\GammaN\,\},
+\]
+and the set of all remaining edges by
+\[
+\mathcal{E}\free=\{\,E\in\mathcal{E}:E\notin\mathcal{E}\fix\,\},
+\]
+giving the disjoint union $\mathcal{E}=\mathcal{E}\fix\cup\mathcal{E}\free$.
+Since $\bs{q}_h\in V_h(\gNh)$, and noting that $\bs{n}_E$ coincides with the
+outward unit normal to~$\Omega$ when $E\subseteq\partial\Omega$,
+\begin{equation}\label{eq: QE fixed}
+Q_E=\int_E\bs{q}_h\cdot\bs{n}_E=\int_E\gNh
+    \quad\text{when $E\in\mathcal{E}\fix$.}
+\end{equation}
+The degrees of freedom for the mixed finite element method then consist of
+$Q_E$ for~$E\in\mathcal{E}\free$ and $U_K$ for~$K\in\mathcal{T}$.
+
+Define matrices $\bs{A}$, $\bs{B}$ and $\bs{C}$ with entries
+\begin{align*}
+A_{EE'}&=\mathsf{a}(\bs{\phi}_{E'},\bs{\phi}_E)
+    =\int_\Omega\frac{\bs{\phi}_{E'}\cdot\bs{\phi}_E}{a},\\
+B_{KE'}&=\mathsf{b}(\bs{\phi}_{E'},\mu_K)
+    =\int_\Omega(\nabla\cdot\bs{\phi}_E)\mu_K,\\
+C_{KK'}&=\mathsf{c}(\mu_{K'},\mu_K)=\int_\Omega c\mu_{K'}\mu_K,
+\end{align*}
+for $E\in\mathcal{E}\free$, $E'\in\mathcal{E}$ and $K$, $K'\in\mathcal{T}$, and
+define vectors $\GD$ and $\bs{F}$ with entries
+\[
+G_{\mathrm{D},E}=\int_{\GammaD}\gD\bs{\phi}_E\cdot\bs{n}\quad\text{and}\quad
+F_K=\int_\Omega f\mu_K
+\]
+for $E\in\mathcal{E}\free$ and $K\in\mathcal{T}$.  The degrees of freedom form
+the vectors $\bs{Q}=[Q_E]_{E\in\mathcal{E}}$~and
+$\bs{U}=[U_K]_{K\in\mathcal{T}}$.  We partition $\bs{A}$, $\bs{B}$
+and $\bs{Q}$ as
+\[
+\bs{A}=\begin{bmatrix}\bs{A}\free&\bs{A}\fix\end{bmatrix},\qquad
+\bs{B}=\begin{bmatrix}\bs{B}\free&\bs{B}\fix\end{bmatrix},\qquad
+\bs{Q}=\begin{bmatrix}\bs{Q}\free\\ \bs{Q}\fix \end{bmatrix},
+\]
+and observe that the mixed finite element equations~\eqref{eq: mixed FEM defn}
+hold iff
+\begin{equation}\label{eq: mixed FEM matrix version}
+\begin{aligned}
+\bs{A}\bs{Q}-(\bs{B}\free)^\top\bs{U}&=-\bs{G},\\
+\bs{B}\bs{Q}+\bs{C}\bs{U}&=\bs{F},\\
+\bs{Q}\fix&=\GN,
+\end{aligned}
+\end{equation}
+where, by~\eqref{eq: QE fixed}, the entries of the vector~$\GN$ are
+\[
+G_{\mathrm{N},E}=\int_E\gNh\quad\text{for $E\in\mathcal{E}\fix$.}
+\]
+Since
+\[
+\bs{A}\bs{Q}=\bs{A}\free\bs{Q}\free+\bs{A}\fix\bs{Q}\fix
+\quad\text{and}\quad
+\bs{B}\bs{Q}=\bs{B}\free\bs{Q}\free+\bs{B}\fix\bs{Q}\fix,
+\]
+we can rewrite \eqref{eq: mixed FEM matrix version} as
+\begin{equation}\label{eq: mixed FEM fix}
+\begin{aligned}
+\bs{A}\free\bs{Q}\free-(\bs{B}\free)^\top\bs{U}&=-\GD-\bs{A}\fix\GN,\\
+\bs{B}\free\bs{Q}\free+\bs{C}\bs{U}&=\bs{F}-\bs{B}\fix\GN.
+\end{aligned}
+\end{equation}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Well-posedness}
 
+For simplicity, we will now assume $c=0$ and a pure Dirichlet boundary
+condition; thus, $\GammaN=\emptyset$ and $V=H(\div,\Omega)$.  The abstract
+formulation~\eqref{eq: mixed weak abstract} becomes
+\begin{equation}\label{eq: mixed weak c=0}
+\begin{aligned}
+\mathsf{a}(\bs{q},\bs{v})-\mathsf{b}(\bs{v},u)&=-\iprod{\gD,\bs{v}}_{\GammaD}
+&&\text{for all $\bs{v}\in V$,}\\
+b(\bs{q},w)&=\iprod{f,w}_\Omega&&\text{for all $w\in W$.}
+\end{aligned}
+\end{equation}
+The following property of~$\mathsf{b}$ will play a key role in showing that
+\eqref{eq: mixed weak c=0} and its finite element approximation are well-posed.
+
+\begin{theorem}
+Let $\lambda_\Omega$ be the smallest Dirichlet eigenvalue of the Laplacian
+on~$\Omega$.  Then,
+\[
+\beta\|w\|_W\le
+\sup_{\bs{0}\ne\bs{v}\in V}\frac{\mathsf{b}(\bs{v},w)}{\|\bs{v}\|_V}
+\quad\text{for every~$w\in W$,}
+\]
+where $\beta=1/\sqrt{1+\lambda_\Omega^{-1}}$.
+\end{theorem}
+\begin{proof}
+Let $(\phi_j,\lambda_j)_{j=1}^\infty$ be the Dirichlet eigenpairs
+for~$-\nabla^2$ on~$\Omega$. Thus,
+\[
+\begin{aligned}
+-\nabla^2\phi_j&=\lambda_j\phi_j&&\text{on~$\Omega$,}\\
+\phi_j&=0&&\text{on~$\partial\Omega$,}
+\end{aligned}
+\]
+and we can scale the eigenfunctions so that
+\[
+\int_\Omega\phi_j\phi_k=\delta_{jk}\qquad\text{and}\qquad
+\int_\Omega\nabla\phi_j\cdot\nabla\phi_j=\lambda_j\delta_{jk},
+\]
+for $j$, $k\in\{1,2,3,\ldots\}$.  The weak solution~$\theta\in H^1(\Omega)$
+of the Poisson problem
+\[
+\begin{aligned}
+-\nabla^2\theta&=w&&\text{on~$\Omega$,}\\
+\theta&=0&&\text{on~$\partial\Omega$,}
+\end{aligned}
+\]
+is given by
+\[
+\theta=\sum_{j=1}^\infty\frac{\widehat w_j}{\lambda_j}\,\phi_j
+\quad\text{where}\quad\widehat w_j=\int_\Omega\theta_j w.
+\]
+Put $\bs{v}=-\nabla\theta$ so that $\nabla\cdot\bs{v}=-\nabla^2\theta=w$ and
+hence $\mathsf{b}(\bs{v},w)=\int_\Omega w^2=\|w\|^2$.  Since
+\[
+\bs{v}\cdot\bs{v}=\nabla\theta\cdot\nabla\theta
+    =\sum_{j=1}^\infty\sum_{k=1}^\infty
+\frac{\widehat w_j}{\lambda_j}\,\frac{\widehat w_k}{\lambda_k}\,
+    \nabla\phi_j\cdot\nabla\phi_k,
+\]
+it follows that
+\[
+\|\bs{v}\|^2=\sum_{j=1}^\infty\frac{|\widehat w_j|^2}{\lambda_j}
+    \le\frac{1}{\lambda_1}\sum_{j=1}^\infty|\widehat w_j|^2
+    =\frac{\|w\|^2}{\lambda_1}
+\]
+and so $\|\bs{v}\|_V^2=\|\bs{v}\|^2+\|\nabla\cdot\bs{v}\|^2
+=\|\bs{v}\|^2+\|w\|^2\le(\lambda_1^{-1}+1)\|w\|^2$.  Therefore,
+\[
+\frac{b(v,w)}{\|\bs{v}\|_V}=\frac{\|w\|^2}{\|\bs{v}\|_V}
+    \le\frac{\|w\|^2}{(1+\lambda_1^{-1})^{1/2}\|w\|}=\beta\|w\|_W,
+\]
+since $\lambda_\Omega=\lambda_1$ and $\|w\|_W=\|w\|$.
+\end{proof}
+
+We first show uniqueness.
+
+\begin{lemma}
+There is at most one solution~$(\bs{q},u)\in V\times W$
+of~\eqref{eq: mixed weak abstract}.
+\end{lemma}
+\begin{proof}
+Since the problem is linear, it suffices to deduce $\bs{q}=\bs{0}$ and $u=0$
+from the assumption that $\gD=0$~and $f=0$.  In fact, if
+\[
+\begin{aligned}
+\mathsf{a}(\bs{q},\bs{v})-\mathsf{b}(\bs{v},u)&=0
+&&\text{for all $\bs{v}\in V$,}\\
+b(\bs{q},w)&=0 &&\text{for all $w\in W$,}
+\end{aligned}
+\]
+then by taking $\bs{v}=\bs{q}$ in the first equation, and $w=u$ in the second,
+we have
+\[
+\mathsf{a}(\bs{q},\bs{q})-\mathsf{b}(\bs{q},u)=0
+\quad\text{and}\quad
+b(\bs{q},u)=0.
+\]
+Hence, $\mathsf{a}(\bs{q},\bs{q})=0$, that is, $\int_\Omega|\bs{q}|^2/a=0$
+which implies that $\bs{q}=0$ on~$\Omega$.
+\end{proof}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Convergence}
