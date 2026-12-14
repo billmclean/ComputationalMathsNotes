@@ -31,7 +31,7 @@ see from \cref{thm: divergence} that
 \int_\Omega(\nabla u)\cdot\bs{v}=\int_{\partial\Omega}u\,\bs{v}\cdot\bs{n}
     -\int_\Omega u\,\nabla\cdot\bs{v},
 \end{equation}
-and the Neumann boundary condition $u=\gD$ on~$\GammaD$ implies
+and the Dirichlet boundary condition $u=\gD$ on~$\GammaD$ implies
 \[
 \int_{\partial\Omega}u\,\bs{v}\cdot\bs{n}
     =\int_{\GammaD}\gD\,\bs{v}\cdot\bs{n}
@@ -89,7 +89,18 @@ $\gD=g|_{\GammaD}$ for a function~$g\in H^1(\Omega)$.  In fact, the
 identity~\eqref{eq: nabla u dot v} shows that in this case,
 \begin{equation}\label{eq: gD weak}
 \int_{\GammaD}\gD\,\bs{v}\cdot\bs{n}
-    =\int_\Omega(\nabla g)\cdot\bs{v}+\int_\Omega g\,\nabla\cdot\bs{v}.
+    =\int_\Omega(\nabla g)\cdot\bs{v}+\int_\Omega g\,\nabla\cdot\bs{v},
+\end{equation}
+so
+\[
+\biggl|\int_{\GammaD}\gD\,\bs{v}\cdot\bs{n}\biggr|\le\|g\|_{H^1(\Omega)}
+    \|\bs{v}\|_{H(\div,\Omega)}.
+\]
+The trace theorem then shows there is a constant~$C_{\gD}\le
+C\|\gD\|_{H^{1/2}(\GammaD)}$ such that
+\begin{equation}\label{eq: gD bound}
+\biggl|\int_{\GammaD}\gD\,\bs{v}\cdot\bs{n}\biggr|
+    \le C_{\gD}\|\bs{v}\|_{H(\div,\Omega)}.
 \end{equation}
 In general, the Neumann boundary condition is to be understood via the identity
 \[
@@ -127,13 +138,14 @@ together with the bilinear forms
 and the pairings
 \[
 \iprod{f,w}_\Omega=\int_\Omega fw\quad\text{and}\quad
-\iprod{\gD,\bs{v}}_{\GammaD}=\int_{\GammaD}\gD\,\bs{v}\cdot\bs{n}.
+\iprod{\gD,\varphi}_{\GammaD}=\int_{\GammaD}\gD\,\varphi.
 \]
 Our weak solution $(\bs{q},u)\in V(\gN)\times W$ must satisfy
 \begin{equation}\label{eq: mixed weak abstract}
 \begin{aligned}
-\mathsf{a}(\bs{q},\bs{v})-\mathsf{b}(\bs{v},u)&=-\iprod{\gD,\bs{v}}_{\GammaD}
-&&\text{for all $\bs{v}\in V$,}\\
+\mathsf{a}(\bs{q},\bs{v})-\mathsf{b}(\bs{v},u)
+    &=-\iprod{\gD,\bs{v}\cdot\bs{n}}_{\GammaD}
+    &&\text{for all $\bs{v}\in V$,}\\
 b(\bs{q},w)+c(u,w)&=\iprod{f,w}_\Omega&&\text{for all $w\in W$.}
 \end{aligned}
 \end{equation}
@@ -534,7 +546,7 @@ and observe that the mixed finite element equations~\eqref{eq: mixed FEM defn}
 hold iff
 \begin{equation}\label{eq: mixed FEM matrix version}
 \begin{aligned}
-\bs{A}\bs{Q}-(\bs{B}\free)^\top\bs{U}&=-\bs{G},\\
+\bs{A}\bs{Q}-(\bs{B}\free)^\top\bs{U}&=-\GD,\\
 \bs{B}\bs{Q}+\bs{C}\bs{U}&=\bs{F},\\
 \bs{Q}\fix&=\GN,
 \end{aligned}
@@ -565,23 +577,29 @@ condition; thus, $\GammaN=\emptyset$ and $V=H(\div,\Omega)$.  The abstract
 formulation~\eqref{eq: mixed weak abstract} becomes
 \begin{equation}\label{eq: mixed weak c=0}
 \begin{aligned}
-\mathsf{a}(\bs{q},\bs{v})-\mathsf{b}(\bs{v},u)&=-\iprod{\gD,\bs{v}}_{\GammaD}
-&&\text{for all $\bs{v}\in V$,}\\
+\mathsf{a}(\bs{q},\bs{v})-\mathsf{b}(\bs{v},u)
+    &=-\iprod{\gD,\bs{v}\cdot\bs{n}}_{\GammaD}
+    &&\text{for all $\bs{v}\in V$,}\\
 b(\bs{q},w)&=\iprod{f,w}_\Omega&&\text{for all $w\in W$.}
 \end{aligned}
 \end{equation}
-The following property of~$\mathsf{b}$ will play a key role in showing that
+We will use the inequalities
+\[
+\frac{\|\bs{v}\|^2}{a_{\max}}\le\mathsf{a}(\bs{v},\bs{v})
+\quad\text{and}\quad|\mathsf{a}(\bs{q},\bs{v})|
+    \le\frac{\|\bs{q}\|\|\bs{v}\|}{a_{\min}}
+    \quad\text{for $\bs{v}$, $\bs{q}\in V$,}
+\]
+and the following property of~$\mathsf{b}$ to show that
 \eqref{eq: mixed weak c=0} and its finite element approximation are well-posed.
 
-\begin{theorem}
+\begin{theorem}\label{thm: inf sup beta}
 Let $\lambda_\Omega$ be the smallest Dirichlet eigenvalue of the Laplacian
-on~$\Omega$.  Then,
+on~$\Omega$ and define $\beta=1/\sqrt{1+\lambda_\Omega^{-1}}$. Then, for
+every~$w\in W$ there exists~$\bs{v}\in V$ such that
 \[
-\beta\|w\|_W\le
-\sup_{\bs{0}\ne\bs{v}\in V}\frac{\mathsf{b}(\bs{v},w)}{\|\bs{v}\|_V}
-\quad\text{for every~$w\in W$,}
+\mathsf{b}(\bs{v},w)\ge\beta\|\bs{v}\|_V\|w\|_W.
 \]
-where $\beta=1/\sqrt{1+\lambda_\Omega^{-1}}$.
 \end{theorem}
 \begin{proof}
 Let $(\phi_j,\lambda_j)_{j=1}^\infty$ be the Dirichlet eigenpairs
@@ -595,7 +613,7 @@ for~$-\nabla^2$ on~$\Omega$. Thus,
 and we can scale the eigenfunctions so that
 \[
 \int_\Omega\phi_j\phi_k=\delta_{jk}\qquad\text{and}\qquad
-\int_\Omega\nabla\phi_j\cdot\nabla\phi_j=\lambda_j\delta_{jk},
+\int_\Omega\nabla\phi_j\cdot\nabla\phi_j=\lambda_j\delta_{jk}
 \]
 for $j$, $k\in\{1,2,3,\ldots\}$.  The weak solution~$\theta\in H^1(\Omega)$
 of the Poisson problem
@@ -605,7 +623,7 @@ of the Poisson problem
 \theta&=0&&\text{on~$\partial\Omega$,}
 \end{aligned}
 \]
-is given by
+has the eigenfunction expansion
 \[
 \theta=\sum_{j=1}^\infty\frac{\widehat w_j}{\lambda_j}\,\phi_j
 \quad\text{where}\quad\widehat w_j=\int_\Omega\theta_j w.
@@ -625,15 +643,26 @@ it follows that
     =\frac{\|w\|^2}{\lambda_1}
 \]
 and so $\|\bs{v}\|_V^2=\|\bs{v}\|^2+\|\nabla\cdot\bs{v}\|^2
-=\|\bs{v}\|^2+\|w\|^2\le(\lambda_1^{-1}+1)\|w\|^2$.  Therefore,
+=\|\bs{v}\|^2+\|w\|^2\le(\lambda_1^{-1}+1)\|w\|^2=\|w\|^2/\beta^2$.
+Therefore,
 \[
-\frac{b(v,w)}{\|\bs{v}\|_V}=\frac{\|w\|^2}{\|\bs{v}\|_V}
-    \le\frac{\|w\|^2}{(1+\lambda_1^{-1})^{1/2}\|w\|}=\beta\|w\|_W,
+\mathsf{b}(v,w)=\|w\|^2\ge\beta\|\bs{v}\|_V\|w\|,
 \]
-since $\lambda_\Omega=\lambda_1$ and $\|w\|_W=\|w\|$.
+remembering that $\|w\|_W=\|w\|$.
 \end{proof}
 
-We first show uniqueness.
+\cref{thm: inf sup beta} implies that
+\begin{equation}\label{eq: sup condition}
+\sup_{\bs{0}\ne\bs{v}\in V}\frac{\mathsf{b}(\bs{v},w)}{\|\bs{v}\|_V}
+    \ge\beta\|w\|\quad\text{for all $w\in W$,}
+\end{equation}
+and hence that the bilinear form~$\mathsf{b}$ satisfies the
+\emph{inf-sup condition}:
+\[
+\mathop{\mathrm{inf}\vphantom{\sup}}_{0\ne w\in W}\sup_{\bs{0}\ne\bs{v}\in V}
+\frac{\mathsf{b}(\bs{v},w)}{\|\bs{v}\|_V}\ge\beta>0.
+\]
+As an immediate consequence, we can show the following.
 
 \begin{lemma}
 There is at most one solution~$(\bs{q},u)\in V\times W$
@@ -657,7 +686,113 @@ we have
 b(\bs{q},u)=0.
 \]
 Hence, $\mathsf{a}(\bs{q},\bs{q})=0$, that is, $\int_\Omega|\bs{q}|^2/a=0$
-which implies that $\bs{q}=0$ on~$\Omega$.
+which implies that $\bs{q}=0$ on~$\Omega$.  In turn,
+$\mathsf{b}(\bs{v},u)=\mathsf{a}(\bs{q},\bs{v})=0$ for all~$\bs{v}\in V$, and
+therefore $u=0$ because $\beta\|u\|\le0$ by choosing $w=u$
+in~\eqref{eq: sup condition}.
+\end{proof}
+
+We proceed to establish an \emph{a priori} estimate for the solution
+of~\eqref{eq: mixed weak c=0}. Let $g\in H^1(\Omega)$ satisfy
+$g|_{\GammaD}=\gD$, and define $u_0=u-g$ and write the identity~\eqref{eq: gD
+weak} as
+\[
+\iprod{\gD,\bs{v}\cdot\bs{n}}=\mathsf{a}(g,\bs{v})+\mathsf{b}(\bs{v},g).
+\]
+Since $\mathsf{b}(\bs{v},u)=\mathsf{b}(\bs{v},u_0+g)
+=\mathsf{b}(\bs{v},u_0)+\mathsf{b}(\bs{v},g)$, the
+pair~$(\bs{q},u)\in V\times W$ is a solution to~\eqref{eq: mixed weak c=0} iff
+$(\bs{q},u_0)\in V\times W$ satisfies
+\begin{equation}\label{eq: mixed weak g}
+\begin{aligned}
+\mathsf{a}(\bs{q},\bs{v})-\mathsf{b}(\bs{v},u_0)
+    &=-a(\nabla g,\bs{v})
+    &&\text{for all $\bs{v}\in V$,}\\
+b(\bs{q},w)&=\iprod{f,w}_\Omega&&\text{for all $w\in W$.}
+\end{aligned}
+\end{equation}
+Since $\|u\|\le\|u_0\|+\|g\|$ an estimate for~$\|u_0\|$ immediately yields an
+estimate for~$\|u\|$.
+
+\begin{theorem}
+Suppose that $(\bs{q},u)\in V\times W$ is a solution
+of~\eqref{eq: mixed weak c=0}.
+\begin{enumerate}
+\item If $\gD=0$ then
+\[
+\|\bs{q}\|\le\biggl(\frac{a_{\max}}{a_{\min}}\biggr)^{1/2}\,\frac{\|f\|}{\beta}
+\quad\text{and}\quad
+\|u\|\le\frac{\|f\|}{a_{\min}\beta^2}.
+\]
+\item If $f=0$ and $\gD=g|_{\GammaD}$, then
+\[
+\|\bs{q}\|\le\frac{a_{\max}}{a_{\min}}\,\|\nabla g\|
+\quad\text{and}\quad
+\|u_0\|\le\biggl(\frac{a_{\max}}{a_{\min}}+1\biggr)\,
+    \frac{\|\nabla g\|}{a_{\min}\beta}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For part~1, consider
+\[
+\begin{aligned}
+\mathsf{a}(\bs{q},\bs{v})-\mathsf{b}(\bs{v},u)&=0
+&&\text{for all $\bs{v}\in V$,}\\
+b(\bs{q},w)&=\iprod{f,w}_\Omega &&\text{for all $w\in W$.}
+\end{aligned}
+\]
+By \cref{thm: inf sup beta} there exists~$\bs{v}\in V$ such that
+\[
+\beta\|u\|\|\bs{v}\|_V\le\mathsf{b}(\bs{v},u)=\mathsf{a}(\bs{q},\bs{v})
+    \le\mathsf{a}(\bs{q},\bs{q})^{1/2}\mathsf{a}(\bs{v},\bs{v})^{1/2}
+    \le\mathsf{a}(\bs{q},\bs{q})^{1/2}\,\frac{\|\bs{v}\|}{a_{\min}^{1/2}}
+\]
+and since $\|\bs{v}\|\le\|\bs{v}\|_V$ and
+$\mathsf{a}(\bs{q},\bs{q})=\mathsf{b}(\bs{q},u)=\iprod{f,u}_\Omega
+\le\|f\|\|u\|$, we have
+\[
+\|u\|\le\frac{\mathsf{a}(\bs{q},\bs{q})^{1/2}}{a_{\min}^{1/2}\beta}
+\le\frac{(\|f\|\|u\|)^{1/2}}{a_{\min}^{1/2}\beta},
+\]
+implying the desired bound for~$\|u\|$. Furthermore,
+\[
+\frac{\|\bs{q}\|^2}{a_{\max}}\le\mathsf{a}(\bs{q},\bs{q})
+    =\mathsf{b}(\bs{q},u)=\iprod{f,u}_\Omega\le\|f\|\|u\|
+\le\frac{\|f\|^2}{a_{\min}\beta^2},
+\]
+which yields the desired bound for~$\|\bs{q}\|$.
+
+For part~2, consider
+\[
+\begin{aligned}
+\mathsf{a}(\bs{q},\bs{v})-\mathsf{b}(\bs{v},u_0)
+    &=-\mathsf{a}(\nabla g,\bs{v})
+&&\text{for all $\bs{v}\in V$,}\\
+b(\bs{q},w)&=0&&\text{for all $w\in W$.}
+\end{aligned}
+\]
+By taking $\bs{v}=\bs{q}$ in the first equation and $w=u_0$ in the second,
+we find that
+\[
+\frac{\|\bs{q}\|^2}{a_{\max}}\le\mathsf{a}(\bs{q},\bs{q})
+    =\mathsf{b}(\bs{q},u_0)-\mathsf{a}(\nabla g,\bs{q})
+    =0-\mathsf{a}(\nabla g,\bs{q})\le\frac{\|\nabla g\|\|\bs{q}\|}{a_{\min}}
+\]
+giving the bound for~$\|\bs{q}\|$.  The inf-sup condition implies there
+exists~$\bs{v}\in V$ such that
+\[
+\beta\|u_0\|\|\bs{v}\|_V\le\mathsf{b}(\bs{v},u_0)
+    =\mathsf{a}(\bs{q},\bs{v})-\mathsf(\nabla g,\bs{v})
+    \le\frac{\|\bs{q}\|+\|\nabla g\|}{a_{\min}}\,\|\bs{v}\|_V
+\]
+so
+\[
+\|u_0\|\le\frac{\|\bs{q}\|+\|\nabla g\|}{a_{\min}\beta}
+\le\biggl(\frac{a_{\max}}{a_{\min}}+1\biggr)\,
+    \frac{\|\nabla g\|}{a_{\min}\beta},
+\]
+as claimed.
 \end{proof}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Convergence}
