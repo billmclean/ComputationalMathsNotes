@@ -15,7 +15,7 @@ may then be written as
 \begin{equation}\label{eq: mixed bc flux}
 \begin{aligned}
 u&=\gD&&\text{on $\GammaD$,}\\
--\bs{q}\cdot\bs{n}&=\gN&&\text{on $\GammaN$.}
+\bs{q}\cdot\bs{n}&=\gN&&\text{on $\GammaN$.}
 \end{aligned}
 \end{equation}
 
@@ -80,7 +80,7 @@ norm for this space is then given by
 The assumption~\eqref{eq: amin 2D} ensures that $1/a$ is bounded on~$\Omega$,
 so if
 \[
-\bs{q}\in H(\div,\Omega),\quad v\in H(\div,\Omega),\quad
+\bs{q}\in H(\div,\Omega),\quad\bs{v}\in H(\div,\Omega),\quad
 u\in L_2(\Omega),\quad w\in L_2(\Omega),\quad f\in L_2(\Omega),
 \]
 then all five integrals over~$\Omega$ in~\eqref{eq: mixed weak} exist and
@@ -153,31 +153,31 @@ b(\bs{q},w)+c(u,w)&=\iprod{f,w}_\Omega&&\text{for all $w\in W$.}
 To obtain a finite element approximation~$(\bs{q}_h,u_h)$ to $(\bs{q},u)$, we
 suppose now that $\Omega$ is a polygon with a conforming
 triangulation~$\mathcal{T}$ having edges~$\mathcal{E}$.  Assume that this
-triangulation is aligned with the decomposition of $\partial_\Omega$ into
+triangulation is aligned with the decomposition of $\partial\Omega$ into
 $\GammaD$~and $\GammaN$ (so no edge lies partially in both). Let
 \[
 \Eint=\{\,E\in\mathcal{E}: E\subseteq\Omega\,\}
 \quad\text{and}\quad
 \Ebdry=\{\,E\in\mathcal{E}: E\subseteq\partial\Omega\,\}
 \]
-denote the sets of interior and boundary edges, respectively.
-On each element~$K\in\mathcal{T}$, the components
-of the vector field~$\bs{q}_h$ will be polynomials, and we must now determine
-what constraint across each edge~$E\in\Eint$ ensures that $\bs{q}_h\in
-H(\div,\Omega)$.  Choose an orientation for each interior edge, and orient each
-boundary edge consistent with the usual
-counterclockwise orientation of~$\partial\Omega$.
- and for each interior edge~$E\in\Eint$ let
-$K^+=K^+_E$~and $K^-=K^-_E$ denote the two elements incident to~$E$, with $K^-$
-on the left of~$E$. For a boundary
+denote the sets of interior and boundary edges, respectively. On each
+element~$K\in\mathcal{T}$, the components of the vector field~$\bs{q}_h$ will be
+polynomials, and we must now determine what constraint across each
+edge~$E\in\Eint$ ensures that $\bs{q}_h\in H(\div,\Omega)$.  Choose an
+orientation for each interior edge, and orient each boundary edge consistent
+with the usual counterclockwise orientation of~$\partial\Omega$.  For each
+interior edge~$E\in\Eint$ let $K^+=K^+_E$~and $K^-=K^-_E$ denote the two
+elements incident to~$E$, with $K^-$ on the left of~$E$. For a boundary
 edge~$E\in\Ebdry$, an element $K^-=K^-_E$ will be incident on the left, but
 there will be no element on the right.  For all $E\in\mathcal{E}$, we let
-$\bs{n}_E$ denote the unit normal for~$E$ pointing away from~$K^-$ and
-towards~$K^+$. Thus, if $\bs{n}_K$ denotes the outward unit normal
-to~$K$ on~$\partial K$, then
+$\bs{n}_E$ denote the unit normal for~$E$ pointing away from~$K^-$ (and
+towards~$K^+$ if $E\in\Eint$). Thus, if $\bs{n}_K$ denotes the outward unit 
+normal to~$K$ on~$\partial K$, then
 \[
-\bs{n}_E=\bs{n}_{K^-}=-\bs{n}_{K^+}\quad\text{on $E$, for $K^\pm=K^\pm_E$.}
+\bs{n}_E=\bs{n}_{K^-_E}=-\bs{n}_{K^+_E}\quad\text{on $E$.}
 \]
+If $E\in\Ebdry$ then $\bs{n}_E$ is the same as the outward unit 
+normal~$\bs{n}$ to~$\Omega$.
 
 \begin{figure}
 \caption{An edge~$E$ and its incident elements~$K^\pm=K^\pm_E$.}
@@ -271,7 +271,8 @@ to~$\Htilde^{-1/2}(E)$.  By the trace theorem, our assumption
 $\bs{v}_K\in H^1(K)$ implies that
 $\bs{v}_K\cdot\bs{n}_K\in H^{1/2}(\partial K)$, and in particular that
 $\bs{v}_K\cdot\bs{n}_K$ is a square integrable function on~$\partial K$,
-ensuring \eqref{eq: H div local 2} is permissible.
+ensuring \eqref{eq: H div local 2} is permissible because $L_2(E)\subseteq
+\Htilde^{-1/2}(E)$.
 
 \begin{figure}
 \caption{Unit normals and perpendicular heights for a triangular element.}
@@ -336,12 +337,11 @@ ensuring \eqref{eq: H div local 2} is permissible.
 \end{center}
 \end{figure}
 
-We now fix an inviducal element~$K\in\mathcal{T}$ with verctices
-$\bs{a}_1$, $\bs{a}_2$, $\bs{a}_3$.  Let $E_j$ denote the edge
-opposite~$\bs{a}_j$, and $\bs{n}_j$ the outward unit normal along~$E_j$,
-with $h_j$ the perpendicular height of~$\bs{a}_j$ above~$E_j$; see
-\cref{fig: triangle notations}. We define a vector
-field~$\bs{\psi}_j=\bs{\psi}^K_j:K\to\mathbb{R}^2$ by
+We now fix an inviducal element~$K\in\mathcal{T}$ with vertices $\bs{a}_1$,
+$\bs{a}_2$, $\bs{a}_3$.  Let $E_j=E^K_j$ denote the edge opposite~$\bs{a}_j$, and
+$\bs{n}_j$ the outward unit normal along~$E_j$, with $h_j$ the perpendicular
+height of~$\bs{a}_j$ above~$E_j$; see \cref{fig: triangle notations}. We define
+a vector field~$\bs{\psi}_j=\bs{\psi}^K_j:K\to\mathbb{R}^2$ by
 \begin{equation}\label{eq: psi RT}
 \bs{\psi}_j(\bs{x})=\frac{\bs{x}-\bs{a}_j}{h_j\len(E_j)}
 \quad\text{for $j\in\{1,2,3\}$,}
@@ -452,7 +452,7 @@ In particular, we choose a piecewise-constant function~$\gNh$ such that
 for example, by letting $\gNh(\bs{x})=\gN(\bs{x}_E)$ when $E\subseteq\GammaN$,
 where $x_E$ is the midpoint of~$E$.
 
-To approximate~$u$, we define
+To approximate~$u$, we define a second set of basis functions
 \[
 \mu_K(\bs{x})=\begin{cases}
     1&\text{for $\bs{x}\in K$,}\\
@@ -479,16 +479,7 @@ formulation~\eqref{eq: mixed weak}:
     &=-\int_{\GammaD}\gD\,\bs{v}\cdot\bs{n}
     &&\text{for all $\bs{v}\in V_h$,}\\
 \int_\Omega\nabla\cdot\bs{q}_h\,w+\int_\Omega cu_hw&=\int_\Omega fw
-    &&\text{for all $w\in W_h$.}
-\end{aligned}
-\end{equation}
-It follows from \eqref{eq: phi delta EE'}~and \eqref{eq: mu delta KK'} that
-\begin{equation}\label{eq: qh uh expansions}
-\begin{aligned}
-\bs{q}_h(\bs{x})&=\sum_{E\in\mathcal{E}}Q_E\bs{\phi}_E(\bs{x})
-    &&\text{where $Q_E=\int_E\bs{q}_h\cdot\bs{n}_E$,}\\
-u_h(\bs{x})&=\sum_{K\in\mathcal{T}}U_K\mu_K(\bs{x})
-    &&\text{where $U_K=u_h(\bs{x}_K)$,}
+    &&\text{for all $w\in W_h$,}
 \end{aligned}
 \end{equation}
 or equivalently, based on~\eqref{eq: mixed weak abstract},
@@ -498,6 +489,15 @@ or equivalently, based on~\eqref{eq: mixed weak abstract},
     &=-\iprod{\gD,\bs{v}}_{\GammaD}&&\text{for all $\bs{v}\in V_0$,}\\
 \mathsf{b}(\bs{q}_h,w)+\mathsf{c}(u_h,w)&=\iprod{f,w}_\Omega
     &&\text{for all $w\in W_h$.}
+\end{aligned}
+\end{equation}
+It follows from \eqref{eq: phi delta EE'}~and \eqref{eq: mu delta KK'} that
+\begin{equation}\label{eq: qh uh expansions}
+\begin{aligned}
+\bs{q}_h(\bs{x})&=\sum_{E\in\mathcal{E}}Q_E\bs{\phi}_E(\bs{x})
+    &&\text{where $Q_E=\int_E\bs{q}_h\cdot\bs{n}_E$,}\\
+u_h(\bs{x})&=\sum_{K\in\mathcal{T}}U_K\mu_K(\bs{x})
+    &&\text{where $U_K=u_h(\bs{x}_K)$.}
 \end{aligned}
 \end{equation}
 
@@ -510,7 +510,7 @@ and the set of all remaining edges by
 \mathcal{E}\free=\{\,E\in\mathcal{E}:E\notin\mathcal{E}\fix\,\},
 \]
 giving the disjoint union $\mathcal{E}=\mathcal{E}\fix\cup\mathcal{E}\free$.
-Since $\bs{q}_h\in V_h(\gNh)$, and noting that $\bs{n}_E$ coincides with the
+Since $\bs{q}_h\in V_h(\gNh)$, and recalling that $\bs{n}_E$ coincides with the
 outward unit normal to~$\Omega$ when $E\subseteq\partial\Omega$,
 \begin{equation}\label{eq: QE fixed}
 Q_E=\int_E\bs{q}_h\cdot\bs{n}_E=\int_E\gNh
@@ -533,7 +533,7 @@ define vectors $\GD$ and $\bs{F}$ with entries
 G_{\mathrm{D},E}=\int_{\GammaD}\gD\bs{\phi}_E\cdot\bs{n}\quad\text{and}\quad
 F_K=\int_\Omega f\mu_K
 \]
-for $E\in\mathcal{E}\free$ and $K\in\mathcal{T}$.  The degrees of freedom form
+for $E\in\mathcal{E}\free$ and $K\in\mathcal{T}$.  Also define
 the vectors $\bs{Q}=[Q_E]_{E\in\mathcal{E}}$~and
 $\bs{U}=[U_K]_{K\in\mathcal{T}}$.  We partition $\bs{A}$, $\bs{B}$
 and $\bs{Q}$ as
@@ -590,15 +590,17 @@ We will use the inequalities
     \le\frac{\|\bs{q}\|\|\bs{v}\|}{a_{\min}}
     \quad\text{for $\bs{v}$, $\bs{q}\in V$,}
 \]
-and the following property of~$\mathsf{b}$ to show that
+together with the following property of~$\mathsf{b}$ to show that
 \eqref{eq: mixed weak c=0} and its finite element approximation are well-posed.
+Note that the plain norm~$\|\cdot\|$ is the norm in~$W=L_2(\Omega)$ or 
+in~$L_2(\Omega)^2$.
 
 \begin{theorem}\label{thm: inf sup beta}
 Let $\lambda_\Omega$ be the smallest Dirichlet eigenvalue of the Laplacian
 on~$\Omega$ and define $\beta=1/\sqrt{1+\lambda_\Omega^{-1}}$. Then, for
 every~$w\in W$ there exists~$\bs{v}\in V$ such that
 \[
-\mathsf{b}(\bs{v},w)\ge\beta\|\bs{v}\|_V\|w\|_W.
+\mathsf{b}(\bs{v},w)\ge\beta\|\bs{v}\|_V\|w\|.
 \]
 \end{theorem}
 \begin{proof}
@@ -610,7 +612,7 @@ for~$-\nabla^2$ on~$\Omega$. Thus,
 \phi_j&=0&&\text{on~$\partial\Omega$,}
 \end{aligned}
 \]
-and we can scale the eigenfunctions so that
+and scale the eigenfunctions so that
 \[
 \int_\Omega\phi_j\phi_k=\delta_{jk}\qquad\text{and}\qquad
 \int_\Omega\nabla\phi_j\cdot\nabla\phi_j=\lambda_j\delta_{jk}
@@ -644,11 +646,11 @@ it follows that
 \]
 and so $\|\bs{v}\|_V^2=\|\bs{v}\|^2+\|\nabla\cdot\bs{v}\|^2
 =\|\bs{v}\|^2+\|w\|^2\le(\lambda_1^{-1}+1)\|w\|^2=\|w\|^2/\beta^2$.
-Therefore,
+Therefore, $\|w\|\ge\beta\|\bs{v}\|_V$ and so
 \[
 \mathsf{b}(v,w)=\|w\|^2\ge\beta\|\bs{v}\|_V\|w\|,
 \]
-remembering that $\|w\|_W=\|w\|$.
+as claimed.
 \end{proof}
 
 \cref{thm: inf sup beta} implies that
@@ -693,9 +695,9 @@ in~\eqref{eq: sup condition}.
 \end{proof}
 
 We proceed to establish an \emph{a priori} estimate for the solution
-of~\eqref{eq: mixed weak c=0}. Let $g\in H^1(\Omega)$ satisfy
-$g|_{\GammaD}=\gD$, and define $u_0=u-g$ and write the identity~\eqref{eq: gD
-weak} as
+of~\eqref{eq: mixed weak c=0}. Let $g\in H^1(\Omega)$ satisfy $g|_{\GammaD}=\gD$
+so that the difference $u_0=u-g$ satisfies $u_0|_{\GammaD}=0$, and write the
+identity~\eqref{eq: gD weak} as
 \[
 \iprod{\gD,\bs{v}\cdot\bs{n}}=\mathsf{a}(g,\bs{v})+\mathsf{b}(\bs{v},g).
 \]
@@ -711,8 +713,8 @@ $(\bs{q},u_0)\in V\times W$ satisfies
 b(\bs{q},w)&=\iprod{f,w}_\Omega&&\text{for all $w\in W$.}
 \end{aligned}
 \end{equation}
-Since $\|u\|\le\|u_0\|+\|g\|$ an estimate for~$\|u_0\|$ immediately yields an
-estimate for~$\|u\|$.
+Note that an estimate for~$\|u_0\|$ immediately yields an estimate 
+for~$\|u\|\le\|u_0\|+\|g\|$.
 
 \begin{theorem}
 Suppose that $(\bs{q},u)\in V\times W$ is a solution
