@@ -895,3 +895,208 @@ b(\Pi_h\bs{v},w)=\int_\Omega w\,\nabla\cdot(\Pi_h\bs{v})
 \]
 provided $w\in W_h$.
 \end{proof}
+
+
+\section{Trace operators}
+
+This section addresses some technical complications that we were able to
+sidestep in \cref{chap: FEM 2D} but that will be unavoidable in what follows.
+To begin with, assume simply that $\Omega$ is an open subset of~$\mathbb{R}^d$.
+
+Recall that the \emph{support} of a function~$f:\Omega\to\mathbb{R}$ is the
+closure of the set~$\{\,\bs{x}\in\Omega:f(\bs{x})\ne0\,\}$.  We denote this
+closed set by~$\supp f$. Let $\mathcal{D}(\Omega)$ denote the space of
+$C^\infty$ functions $\varphi:\Omega\to\mathbb{R}$ with \emph{compact support}
+in~$\Omega$, that is, $\supp\varphi$ is a compact subset of~$\Omega$.  Since
+$\Omega$ is open, there is a $\delta>0$ such that $|\bs{x}-\bs{y}|>\delta$ if
+$\varphi(\bs{x})\ne0$ and $\bs{y}\in\partial\Omega$, so $\varphi$ must vanish
+on a neighbourhood of~$\partial\Omega$.
+
+We say that $f:\Omega\to\mathbb{R}$ is \emph{locally integrable} if
+$\int_K|f|<\infty$ for every compact set~$K\subseteq\Omega$.  In this case,
+$\int_\Omega f\varphi$ exists and is finite for every
+$\varphi\in\mathcal{D}(\Omega)$.  If a second locally integrable
+function~$g:\Omega\to\mathbb{R}$ satisfies
+\[
+\int_\Omega g\varphi=-\int_\Omega f\partial_j\,\varphi
+\quad\text{for all $\varphi\in\mathcal{D}(\Omega)$,}
+\]
+then we say that $g$ is a \emph{weak partial derivative} of~$f$ with respect
+to~$x_j$, and write
+\[
+\partial_jf=g.
+\]
+If such a $g$ exists, then it is unique.  To see why, suppose that $g_1$ and
+$g_2$ are weak partial derivatives of~$f$ with respect to~$x_j$, and observe
+that
+\[
+\int_\Omega(g_1-g_2)\varphi=0
+    \quad\text{for all $\varphi\in\mathcal{D}(\Omega)$,}
+\]
+implying that $(g_1-g_2)(\bs{x})=0$ for (almost) all $\bs{x}\in\Omega$;
+see Exercise~??.  Given a \emph{multi-index}~$\alpha=(\alpha_1,\alpha_2,\ldots,
+\alpha_d)$ with~$\alpha_j\in\{0,1,2,\ldots\}$, we extend the above definition
+of the weak derivative by writing
+\[
+\partial^\alpha f=\partial_1^{\alpha_1}\partial_2^{\alpha_2}\cdots
+    \partial_d^{\alpha_d}f
+\]
+and defining
+\[
+\int_\Omega\partial^\alpha f\,\varphi=(-1)^k\int_\Omega f\partial^\alpha\varphi
+\quad\text{if $|\alpha|=\alpha_1+\alpha_2+\cdots+\alpha_d=k$.}
+\]
+
+For~$k\in\{0, 1,2,3,\ldots\}$ we define the \emph{Sobolev space} of order~$k$
+on~$\Omega$ by
+\[
+H^k(\Omega)=\{\,u\in L_2(\Omega):
+    \text{$\partial^\alpha u\in L_2(\Omega)$ for $|\alpha|\le k$}\,\},
+\]
+and equip it with the inner product
+\[
+\iprod{u,v}_{H^k(\Omega)}=
+    \sum_{|\alpha|\le k}
+    \iprod{\partial^\alpha u,\partial^\alpha v}_{L_2(\Omega)}
+=\sum_{|\alpha|\le k}
+    \int_\Omega\partial^\alpha u \partial^\alpha v.
+\]
+Using properties of the Lebesgue integral, one can prove that $H^k(\Omega)$
+is a Hilbert space.  Notive $H^0(\Omega)=L_2(\Omega)$.
+
+For $k<s<k+1$, we define the fractional order Sobolev space~$H^s(\Omega)$
+to consist of those~$u\in H^k(\Omega)$ whose $k$th-order partial derivatives
+satisfy
+\[
+\int_{\bs{y}\in\Omega}
+\frac{[\partial^\alpha u(\bs{x})-\partial^\alpha u(\bs{y})]^2}{%
+|\bs{x}-\bs{y}|^{d+2s}}\biggr)^{1/2}<\infty
+    \quad\text{whenever $|\alpha|=k$.}
+\]
+The inner product
+\[
+\iprod{u,v}_{H^s(\Omega)}=\iprod{u,v}_{H^k(\Omega)}
+    +\sum_{|\alpha|=k}\int_{\bs{x}\in\Omega}\int_{\bs{y}\in\Omega}
+\frac{[\partial^\alpha u(\bs{x})-\partial^\alpha u(\bs{y})]
+[\partial^\alpha v(\bs{x})-\partial^\alpha v(\bs{y})]}{|\bs{x}-\bs{y}|^{d+2s}}
+\]
+makes $H^s(\Omega)$ into a Hilbert space with
+a norm given by $\|u\|_{H^2(\Omega)}^2=\|u\|_{L_2(\Omega)}^2
++[u]_{H^s(\Omega)]}^2$.  It can be shown (Exercise~??) that there is a
+constant~$C_s$ for which
+\[
+[u]_{H^s(\Omega)}^2\le C_s\|u\|_{H^{k+1}(\Omega)}
+\quad\text{for all $u\in H^{k+1}(\Omega)$ and $k<s<k+1$.}
+\]
+Thus,
+\[
+H^{k+1}(\Omega)\subseteq H^s(\Omega)\subseteq H^k(\Omega)
+    \quad\text{for $k<s<k+1$.}
+\]
+
+
+A function~$u\in L_2(\Omega)$ is actually not a single function, but
+rather an equivalence class of functions, any two of which must be equal almost
+everywhere, that is, except on a set of measure zero.  Thus, in general it is
+not possible to assign meaningful boundary values to~$u$.  However, we will
+now explain how $u$ can be assigned values on~$\partial\Omega$ if
+$u\in H^1(\Omega)$ and if $\partial\Omega$ is locally the graph of a Lipschitz
+function.  The following definition makes the latter concept precise.  Recall
+that a \emph{rigid motion} is an affine transformation~$\bs{F}_j(\bs{x})
+=\bs{x}\mapsto\bs{R}\bs{x}+\bs{a}$ where $\bs{R}$ is a rotation (that is,
+an orthogonal matrix).
+
+\begin{definition}
+A bounded open set~$\Omega\subseteq\mathbb{R}^d$ is a \emph{Lipschitz domain}
+if, for some integer~$m\ge1$, there exist for~$1\le j\le m$,
+\begin{itemize}
+\item $U_j=V_j\times(-h_j,h_j)$ for an open set $V_j\subseteq\mathbb{R}^{d-1}$
+and $h_j>0$,
+\item a rigid motion~$\bs{F}_j:\mathbb{R}^d\to\mathbb{R}^d$,
+\item a Lipschitz function $\zeta_j:V_j\to(-h_j,h_j)$,
+\end{itemize}
+such that
+\[
+\partial\Omega\subseteq\bigcup_{j=1}^m \bs{F}_j(U_j)
+\]
+and
+\[
+\Omega\cap\bs{F}_j(U_j)=\{\,\bs{F}_j(\bs{x}):
+\text{$x_d<\zeta(\bs{x}')$ and $\bs{x}'\in V_j$}\,\}.
+\]
+\end{definition}
+
+For such an~$\Omega$, it follows that
+\[
+\partial\Omega\cap\bs{F}_j(U_j)=\{\,\bs{F}_j(\bs{x}):
+\text{$x_d=\zeta(\bs{x}')$ and $\bs{x}'\in V_j$}\,\},
+\]
+so that, in a neighbourhood of any point on the boundary, $\partial\Omega$ is
+the graph of a Lipschitz function in a rotated and translated coordinate
+system.  Because $\zeta_j$ is Lipschitz, its partial
+derivative~$\partial_j\zeta$ exists almost everywhere in~$V_j$ and is bounded
+by the Lipschitz constant for~$\zeta$. Using this fact, one can define
+$H^s(\partial\Omega)$ in terms of the spaces~$H^s(V_j)$ and a partition of
+unity for~$\partial\Omega$.  Furthermore, different choices for $U_j$,
+$\bs{F}_j$, $\zeta_j$ etc. result in equivalent norms for the same
+space~$H^s(\partial\Omega)$.
+
+The \emph{dual space} of a Hilbert space~$H$ is the space of continuous linear
+functionals on~$H$.  Denoted by~$H'$, the dual space is itself a Hilbert space
+whose norm satisfies
+\[
+\|f\|_{H'}=\sup_{0\le u\in H}\frac{\iprod{f,u}_{H'\times H}}{\|u\|_H},
+\]
+where the \emph{dual pairing} $\iprod{f,u}_{H'\times H}$ is used to denote the
+value~$f(u)\in\mathbb{R}$ of the functional~$f$ acting on~$u$.
+We define a second family of Sobolev spaces
+\[
+\Htilde^s(\Omega)=\text{closure of $\mathcal{D}(\Omega)$
+    in $H^s(\mathbb{R}^n)$},
+\]
+and, when $\Omega$ is Lipschitz, the negative-order spaces
+\[
+H^{-s}(\Omega)=[\Htilde^s(\Omega)]'
+\quad\text{and}\quad
+\Htilde^{-s}(\Omega)=[H^s(\Omega)]'.
+\]
+
+\begin{theorem}
+If $\Omega$ is a Lipschitz domain, then there exists a unique bounded linear
+operator
+\[
+\gamma:H^1(\Omega)\to H^{1/2}(\partial\Omega)
+\]
+such that
+\[
+\gamma u=u|_{\partial\Omega}
+\quad\text{for any continuous function~$u:\overline{\Omega}\to\mathbb{R}$.}
+\]
+Furthermore, $\gamma$ has a bounded right inverse, that is, there exists a
+bounded linear operator
+$\eta:H^{1/2}(\partial\Omega)\to H^1(\Omega)$ such that
+\[
+\gamma\eta v=v\quad\text{for all $v\in H^{1/2}(\partial\Omega)$.}
+\]
+\end{theorem}
+
+We call $\gamma u$ the \emph{trace} of~$u$ on~$\partial\Omega$, and say that
+$\gamma$ is a \emph{trace operator}.  If $u\in\Htilde^1(\Omega)$, then
+$\gamma u=0$ because by construction $\mathcal{D}(\Omega)$ is dense
+in~$\Htilde^1(\Omega)$.
+
+Suppose that
+\[
+\partial\Omega=\GammaD\cup\Pi\cup\GammaN,
+\]
+where $\GammaD$ and $\GammaN$ are relatively open subsets of~$\partial\Omega$
+and $\Pi$ is locally the graph of a Lipschitz function of $d-2$~variables.
+In this case, it can be shown that
+\[
+H^s(\GammaD)=\{\,U|_{\GammaD}:U\in H^s(\partial\Omega)\,\}
+    \quad\text{for $0\le s\le 1$,}
+\]
+and that $\|u\|_{H^s(\GammaD)}$ is equivalent to
+$\inf\{\,\|U\|_{H^s(\partial\Omega)}:
+\text{$u=U|_\Gamma$ and $U\in H^s(\partial\Omega)$}\,\}$.
+
