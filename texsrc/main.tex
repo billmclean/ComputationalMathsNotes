@@ -9,8 +9,9 @@
 \usepackage{tikz-cd}
 \usepackage{epstopdf}
 \usepackage[euler-digits]{eulervm}
+\usepackage{aliascnt}
 \usepackage{hyperref}
-\usepackage[capitalize]{cleveref}
+\usepackage[capitalise]{cleveref}
 
 \title{Numerical Methods for \\
 Partial Differential Equations}
@@ -19,10 +20,18 @@ Partial Differential Equations}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newtheorem{theorem}{Theorem}[chapter]
-\newtheorem{lemma}[theorem]{Lemma}
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{corollary}{theorem}
 \newtheorem{corollary}[theorem]{Corollary}
+\aliascntresetthe{corollary}
+\newaliascnt{example}{theorem}
 \newtheorem{example}[theorem]{Example}
+\aliascntresetthe{example}
+\newaliascnt{definition}{theorem}
 \newtheorem{definition}[theorem]{Definition}
+\aliascntresetthe{definition}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newcounter{exno}[chapter]
 \renewcommand{\theexno}{\thechapter.\arabic{exno}}

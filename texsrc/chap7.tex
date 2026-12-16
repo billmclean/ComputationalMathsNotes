@@ -453,12 +453,12 @@ for example, by letting $\gNh(\bs{x})=\gN(\bs{x}_E)$ when $E\subseteq\GammaN$,
 where $x_E$ is the midpoint of~$E$.
 
 To approximate~$u$, we define a second set of basis functions
-\[
+\begin{equation}\label{eq: mu K basis}
 \mu_K(\bs{x})=\begin{cases}
     1&\text{for $\bs{x}\in K$,}\\
     0&\text{otherwise,}
 \end{cases}
-\]
+\end{equation}
 for each~$K\in\mathcal{T}$, leading to the piecewise-constant space
 \[
 W_h=\vecspan\{\,\mu_K:K\in\mathcal{T}\,\}.
@@ -483,7 +483,7 @@ formulation~\eqref{eq: mixed weak}:
 \end{aligned}
 \end{equation}
 or equivalently, based on~\eqref{eq: mixed weak abstract},
-\begin{equation}
+\begin{equation}\label{eq: mixed FEM abstract}
 \begin{aligned}
 \mathsf{a}(\bs{q}_h,\bs{v})-\mathsf{b}(\bs{v},u)
     &=-\iprod{\gD,\bs{v}}_{\GammaD}&&\text{for all $\bs{v}\in V_0$,}\\
@@ -660,10 +660,10 @@ as claimed.
 \end{equation}
 and hence that the bilinear form~$\mathsf{b}$ satisfies the
 \emph{inf-sup condition}:
-\[
+\begin{equation}\label{eq: inf sup condition}
 \mathop{\mathrm{inf}\vphantom{\sup}}_{0\ne w\in W}\sup_{\bs{0}\ne\bs{v}\in V}
 \frac{\mathsf{b}(\bs{v},w)}{\|\bs{v}\|_V}\ge\beta>0.
-\]
+\end{equation}
 As an immediate consequence, we can show the following.
 
 \begin{lemma}
@@ -713,24 +713,27 @@ $(\bs{q},u_0)\in V\times W$ satisfies
 b(\bs{q},w)&=\iprod{f,w}_\Omega&&\text{for all $w\in W$.}
 \end{aligned}
 \end{equation}
-Note that an estimate for~$\|u_0\|$ immediately yields an estimate 
-for~$\|u\|\le\|u_0\|+\|g\|$.
+By the triangle inequality, 
+\begin{equation}\label{eq: u u0 g}
+\|u\|\le\|u_0\|+\|g\|
+\end{equation}
+so an estimate for~$u_0$ immediately yields an estimate for~$u$. 
 
-\begin{theorem}
-Suppose that $(\bs{q},u)\in V\times W$ is a solution
-of~\eqref{eq: mixed weak c=0}.
+\begin{theorem}\label{eq: a priori mixed}
+Assume $\gD=g|_{\GammaD}$, and suppose that $(\bs{q},u)\in V\times W$ is a 
+solution of~\eqref{eq: mixed weak c=0}.
 \begin{enumerate}
-\item If $\gD=0$ then
+\item If $g=0$ then
 \[
 \|\bs{q}\|\le\biggl(\frac{a_{\max}}{a_{\min}}\biggr)^{1/2}\,\frac{\|f\|}{\beta}
 \quad\text{and}\quad
 \|u\|\le\frac{\|f\|}{a_{\min}\beta^2}.
 \]
-\item If $f=0$ and $\gD=g|_{\GammaD}$, then
+\item If $f=0$, then
 \[
 \|\bs{q}\|\le\frac{a_{\max}}{a_{\min}}\,\|\nabla g\|
 \quad\text{and}\quad
-\|u_0\|\le\biggl(\frac{a_{\max}}{a_{\min}}+1\biggr)\,
+\|u\|\le\|g\|+\biggl(\frac{a_{\max}}{a_{\min}}+1\biggr)\,
     \frac{\|\nabla g\|}{a_{\min}\beta}.
 \]
 \end{enumerate}
@@ -759,8 +762,7 @@ $\mathsf{a}(\bs{q},\bs{q})=\mathsf{b}(\bs{q},u)=\iprod{f,u}_\Omega
 \]
 implying the desired bound for~$\|u\|$. Furthermore,
 \[
-\frac{\|\bs{q}\|^2}{a_{\max}}\le\mathsf{a}(\bs{q},\bs{q})
-    =\mathsf{b}(\bs{q},u)=\iprod{f,u}_\Omega\le\|f\|\|u\|
+\frac{\|\bs{q}\|^2}{a_{\max}}\le\mathsf{a}(\bs{q},\bs{q})\le\|f\|\|u\|
 \le\frac{\|f\|^2}{a_{\min}\beta^2},
 \]
 which yields the desired bound for~$\|\bs{q}\|$.
@@ -785,8 +787,9 @@ giving the bound for~$\|\bs{q}\|$.  The inf-sup condition implies there
 exists~$\bs{v}\in V$ such that
 \[
 \beta\|u_0\|\|\bs{v}\|_V\le\mathsf{b}(\bs{v},u_0)
-    =\mathsf{a}(\bs{q},\bs{v})-\mathsf(\nabla g,\bs{v})
-    \le\frac{\|\bs{q}\|+\|\nabla g\|}{a_{\min}}\,\|\bs{v}\|_V
+    =\mathsf{a}(\bs{q},\bs{v})-\mathsf{a}(\nabla g,\bs{v})
+    =\mathsf{a}(\bs{q}-\nabla g,\bs{v})
+    \le\frac{\|\bs{q}-\nabla g\|}{a_{\min}}\,\|\bs{v}\|_V
 \]
 so
 \[
@@ -794,7 +797,174 @@ so
 \le\biggl(\frac{a_{\max}}{a_{\min}}+1\biggr)\,
     \frac{\|\nabla g\|}{a_{\min}\beta},
 \]
-as claimed.
+and the bound for~$u$ follows by~\eqref{eq: u u0 g}.
+\end{proof}
+
+\begin{corollary}
+Let $\varrho=a_{\max}/a_{\min}$.
+If $(\bs{q},u)\in V\times W$ is a solution of~\eqref{eq: mixed weak c=0}, then
+\[
+\|\bs{q}\|\le\varrho\biggl(\frac{\|f\|}{\beta}+\varrho\|\nabla g\|\biggr)
+\quad\text{and}\quad
+\|u\|\le\|g\|+\frac{1}{a_{\min}\beta}\biggl(\frac{\|f\|}{\beta}
+    +(\varrho^2+1)\|\nabla g\|\biggr).
+\]
+\end{corollary}
+\begin{proof}
+Let $(\bs{q}_f,u_f)$ denote the solution when~$g=0$, and $(\bs{q}_g,u_g)$ the 
+solution when~$f=0$.  By linearity, $\bs{q}=\bs{q}_f+\bs{q}_g$~and
+$u=\bs{u}_f+\bs{u}_g$, so the estimates follow at once 
+from~\cref{thm: a priori mixed} by the triangle inequality.
+\end{proof}
+
+To show that the mixed finite element problem~\eqref{eq: mixed FEM abstract}
+is well posed, we will prove a discrete inf-sup condition with $V_h$~and $W_h$
+playing the roles of $V$~and $W$ in~\eqref{eq: inf sup condition}.  Let
+\begin{equation}\label{eq: subspace Z in H div}
+Z = \{\,\bs{v}\in H(\div,\Omega):
+    \text{$v|_K\in H^1(K)$ for all $K\in\mathcal{T}$}\,\},
+\end{equation}
+and define a linear operator $\Pi_h:H(\div,\Omega)\to V_h$ 
+\[
+(\Pi_h\bs{v})(\bs{x})=\sum_{E\in\mathcal{E}}v_E\bs{\phi}_E(\bs{x)}
+\quad\text{where}\quad
+v_E=\int_E\bs{v}\cdot\bs{n}_E.
+\]
+By \cref{lem: H div local} the normal trace~$\bs{v}\cdot\bs{n}$ is well-defined
+and integrable on each edge~$E$, so $v_E$ is well-defined.
+The property~\eqref{eq: phi delta EE'} shows 
+that~$\Pi_h\bs{\phi}_E=\bs{\phi}_E$ and hence
+\[
+\Pi_h\bs{v}=\bs{v}\quad\text{for $\bs{v}\in V_h$,}
+\]
+or in other words $\Pi_h$ is a projector
+
+We will also use the usual $L_2$ projector~$P_h:L_2(\Omega)\to W_h$ satisfying
+\begin{equation}\label{eq: orthoprojector pcwise const}
+\int_\Omega(P_hu)w=\int_\Omega uw\quad\text{for all $w\in W_h$,}
+\end{equation}
+which has the following explicit representation in terms of the basis 
+functions~\eqref{eq: mu K basis}:
+\begin{equation}\label{eq: Pi h P h}
+(P_hu)(\bs{x})=\sum_{K\in\mathcal{T}}u_K\mu_K(\bs{x})
+\quad\text{where}\quad u_K=\frac{1}{\mathrm{area}(K)}\int_K u.
+\end{equation}
+In the next lemma, we show that the diagram below commutes.
+\[
+\begin{tikzcd}
+\bs{Z} \arrow[r, "\div"] \arrow[d, "\Pi_h"] &
+L_2(\Omega) \arrow[d, "P_h"] \\
+V_h \arrow[r, "\div"] & W_h
+\end{tikzcd}
+\]
+
+\begin{lemma}\label{lem: div Pi h P h}
+If $\bs{v}\in Z$, then
+$\nabla\cdot(\Pi_h\bs{v})=P_h(\nabla\cdot\bs{v})$.
+\end{lemma}
+\begin{proof}
+We see from the definition~\eqref{eq: psi RT} of~$\bs{\psi}_j$ that
+$(\nabla\cdot\bs{\psi}_j)(\bs{x})=2/(h_j\len(E_j))$ for $\bs{x}\in K$.
+Thus, $\nabla\cdot\bs{\phi}_E$ is piecewise constant for
+every~$E\in\mathcal{E}$, or in other words, $\nabla\cdot\bs{\phi}_E\in W_h$.
+It follows that
+\[
+\nabla\cdot(\Pi_h\bs{v})
+    =\sum_{E\in\mathcal{E}}v_E\nabla\cdot\bs{\phi}_E\in W_h.
+\]
+For each $K\in\mathcal{T}$, the support of~$\bs{\phi}_E$ overlaps~$K$ iff
+$E$ is one of the three edges of~$K$, that is, iff $E\subseteq\partial K$.
+Since $\bs{n}_K=\sigma_E\bs{n}_E$ where $\sigma_E\in\{+1,-1\}$, the
+divergence theorem yields
+\[
+\mathrm{area}(K)(\nabla\cdot\bs{v})_K=\int_K\nabla\cdot\bs{v}
+    =\sum_{E\subseteq\partial K}\int_E\bs{v}\cdot\bs{n}_K
+    =\sum_{E\subseteq\partial K}\sigma_E v_E.
+\]
+At the same time,
+\[
+\mathrm{area}(K)(\nabla\cdot\bs{\phi}_E)(\bs{x})=\int_K\nabla\cdot\bs{\phi}_E
+    =\int_E\bs{\phi}_E\cdot\bs{n}_K=\sigma_E\quad\text{for $\bs{x}\in K$,}
+\]
+so
+\[
+\mathrm{area}(K)\nabla\cdot(\Pi_h\bs{v})
+    =\sum_{E\subseteq\partial K}\sigma_E v_E\quad\text{on $K$,}
+\]
+showing that
+$P_h(\nabla\cdot\bs{v})=(\nabla\cdot\bs{v})_K=\nabla\cdot(\Pi_h\bs{v})$ on~$K$.
+\end{proof}
+
+As an easy consequence of the lemma, we obtain the following property 
+of~$\Pi_h$.
+
+\begin{lemma}\label{lem: Pih Z}
+The bilinear form~$\mathsf{b}$ satisfies
+\[
+\mathsf{b}(\Pi_h\bs{v},w)=\mathsf{b}(\bs{v},w)
+\quad\text{for $\bs{v}\in Z$ and $w\in W_h$.}
+\]
+\end{lemma}
+\begin{proof}
+Using \cref{lem: div Pi h P h}~and \eqref{eq: orthoprojector pcwise const},
+\[
+b(\Pi_h\bs{v},w)=\int_\Omega w\,\nabla\cdot(\Pi_h\bs{v})
+    =\int_\Omega w\,P_h(\nabla\cdot\bs{v})
+    =\int_\Omega w\,\nabla\cdot\bs{v}=b(\bs{v},w),
+\]
+provided $w\in W_h$.
+\end{proof}
+
+We fix a disk~$D$ such that $\overline{\Omega}\subseteq D$ and define
+$\mathcal{G}\bs{v}=\nabla\theta|_\Omega$ where $\theta\in H^1_0(D)$ is the 
+solution of the Poisson problem
+\[
+\begin{aligned}
+-\nabla^2\theta&=f_{\bs{v}}&&\text{in $B$},\\
+\theta&=0&&\text{on $\partial B$,}
+\end{aligned}
+\]
+and $f_{\bs{v}}\in L_2(B)$ is defined by 
+\[
+f_{\bs{v}}=\begin{cases}
+    \nabla\cdot\bs{v}&\text{in $\Omega$,}\\
+    0&\text{in $B\setminus\overline{\Omega}$.}
+\end{cases}
+\]
+By elliptic regularity,
+\[
+\|\mathcal{G}\bs{v}\|_{H^1(\Omega)^2}\le\|\nabla\theta\|_{H^1(B)^2}
+    \le\|\theta\|_{H^2(B)^2}
+    \le C\|f_{\bs{v}}\|_{L_2(B)}=C\|\nabla\cdot\bs{v}\|
+\]
+so 
+\begin{equation}\label{eq: G v div}
+\mathcal{G}:H(\div,\Omega)\to H^1(\Omega)^2
+\qquad\text{with}\qquad\nabla\cdot(\mathcal{G}\bs{v})=\nabla\cdot\bs{v}
+\quad\text{on $\Omega$.}
+\end{equation}
+We can now extend \cref{lem: Pih Z} as follows.
+
+\begin{lemma}
+The bilinear form~$\mathsf{b}$ satisfies
+\[
+\mathsf{b}(\Pi_h\mathcal{G}\bs{v},w)=\mathsf{b}(\bs{v},w)
+\quad\text{for $\bs{v}\in V$ and $w\in W_h$.}
+\]
+\end{lemma}
+\begin{proof}
+First note that $H^1(\Omega)^2\subseteq Z$ so $\Pi_h\mathcal{B}\bs{v}$ is
+well-defined in~$V_h$ for every~$\bs{v}\in V=H(\div,\Omega)$, whereas
+$\Pi_h\bs{v}$ might not be.  Applying \cref{lem: div Pi h P h} followed 
+by \eqref{eq: orthoprojector pcwise const}~and \eqref{eq: G v div}, we have
+\[
+\mathsf{b}(\Pi_h\mathcal{G}\bs{v},w)
+    =\int_\Omega(\nabla\cdot\Pi_h\mathcal{G}\bs{v})\,w 
+    =\int_\Omega[P_h(\nabla\cdot\mathcal{G}\bs{v})]\,w 
+    =\int_\Omega(\nabla\cdot\mathcal{G}\bs{v})\,w 
+    =\int_\Omega(\nabla\cdot\bs{v})\,w 
+\]
+for all $\bs{v}\in V$ and $w\in W$.
 \end{proof}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Convergence}
