@@ -272,7 +272,7 @@ $\bs{v}_K\in H^1(K)$ implies that
 $\bs{v}_K\cdot\bs{n}_K\in H^{1/2}(\partial K)$, and in particular that
 $\bs{v}_K\cdot\bs{n}_K$ is a square integrable function on~$\partial K$,
 ensuring \eqref{eq: H div local 2} is permissible because $L_2(E)\subseteq
-\Htilde^{-1/2}(E)$.
+\Htilde^{-1/2}(E)$.  
 
 \begin{figure}
 \caption{Unit normals and perpendicular heights for a triangular element.}
@@ -351,7 +351,10 @@ and note that
 \bs{\psi}_j(\bs{x})\cdot\bs{n}_j
     =\frac{1}{\len(F_j)}\quad\text{for $\bs{x}\in E_j$,}
 \end{equation}
-because $(\bs{x}-\bs{a}_j)\cdot\bs{n}_j=h_j$ for~$\bs{x}\in E_j$.
+because $(\bs{x}-\bs{a}_j)\cdot\bs{n}_j=h_j$ for~$\bs{x}\in E_j$.  Also,
+\begin{equation}\label{eq: h E area K}
+h_j\len(E_j)=\tfrac12\area(K)\quad\text{for $j\in\{1,2,3\}$.}
+\end{equation}
 
 \begin{figure}
 \caption{The vector field $\bs{\phi}_E$.}\label{fig: phi E}
@@ -662,7 +665,7 @@ and hence that the bilinear form~$\mathsf{b}$ satisfies the
 \emph{inf-sup condition}:
 \begin{equation}\label{eq: inf sup condition}
 \mathop{\mathrm{inf}\vphantom{\sup}}_{0\ne w\in W}\sup_{\bs{0}\ne\bs{v}\in V}
-\frac{\mathsf{b}(\bs{v},w)}{\|\bs{v}\|_V}\ge\beta>0.
+\frac{\mathsf{b}(\bs{v},w)}{\|\bs{v}\|_V\|w\|}\ge\beta>0.
 \end{equation}
 As an immediate consequence, we can show the following.
 
@@ -824,12 +827,12 @@ playing the roles of $V$~and $W$ in~\eqref{eq: inf sup condition}.  Let
 Z = \{\,\bs{v}\in H(\div,\Omega):
     \text{$v|_K\in H^1(K)$ for all $K\in\mathcal{T}$}\,\},
 \end{equation}
-and define a linear operator $\Pi_h:H(\div,\Omega)\to V_h$ 
-\[
+and define a linear operator $\Pi_h:Z\to V_h$ 
+\begin{equation}\label{eq: Pih defn}
 (\Pi_h\bs{v})(\bs{x})=\sum_{E\in\mathcal{E}}v_E\bs{\phi}_E(\bs{x)}
 \quad\text{where}\quad
 v_E=\int_E\bs{v}\cdot\bs{n}_E.
-\]
+\end{equation}
 By \cref{lem: H div local} the normal trace~$\bs{v}\cdot\bs{n}$ is well-defined
 and integrable on each edge~$E$, so $v_E$ is well-defined.
 The property~\eqref{eq: phi delta EE'} shows 
@@ -837,7 +840,92 @@ that~$\Pi_h\bs{\phi}_E=\bs{\phi}_E$ and hence
 \[
 \Pi_h\bs{v}=\bs{v}\quad\text{for $\bs{v}\in V_h$,}
 \]
-or in other words $\Pi_h$ is a projector
+or in other words $\Pi_h$ is a projector.  We will need the following estimate,
+in which $D\bs{v}=[\partial_jv_i]$ is the matrix of first partial derivatives
+and $|D\bs{v}|^2=\sum_{i=1}^2\sum_{j=1}^2|\partial_jv_i|^2$.
+
+\begin{lemma}\label{lem: trace on K}
+If $\bs{v}\in Z$ and $K\in\mathcal{T}$, then
+\[
+\int_{\partial K}|\bs{v}|^2\le C\biggl(\frac{1}{h}\int_K|\bs{v}|^2
+    +h\int_K|D\bs{v}|^2\biggr),
+\]
+where the constant may depend on the shape regularity of~$\mathcal{T}$ but is
+independent of~$h$.
+\end{lemma}
+\begin{proof}
+Put $\bs{x}=h\hat{\bs{x}}$ and $\widehat K=h^{-1}K$ so that
+$\hat{\bs{x}}\mapsto\bs{x}$ defines a bijection $\widehat K\to K$ 
+with~$\partial x_i/\partial\hat x_j=h\delta_{ij}$.  Defining
+$\hat{\bs{v}}(\hat{\bs{x}})=\bs{v}(\bs{x})$, we have 
+\[
+\frac{\partial\hat v_i}{\partial\hat x_j}
+=\sum_{k=1}^2\frac{\partial x_k}{\partial\hat x_j}\,
+    \frac{\partial v_i}{\partial x_k}
+=h\frac{\partial v_i}{\partial x_j}
+\]
+and therefore, because the trace 
+map~$H^1(\widehat K)^2\to L_2(\partial\widehat K)^2$ is bounded,
+\[
+\int_{\partial K}|\bs{v}|^2=h\int_{\partial\widehat K}|\hat{\bs{v}}|^2
+    \le Ch\biggl(\int_{\widehat K}|\hat{\bs{v}}|^2
+    +\int_{\widehat K}|\widehat D\hat{\bs{v}}|^2\biggr)
+    \le Ch\biggl(h^{-1}\int_K|\bs{v}|^2+\int_K|D\bs{v}|^2\biggr),
+\]
+with $C$ independent of~$h$.
+\end{proof}
+
+\begin{lemma}\label{lem: Pih square integrable}
+The projector~\eqref{eq: Pih defn} satisfies
+\[
+\|\Pi_h\bs{v}\|^2\le C\sum_{K\in\mathcal{T}}\|\bs{v}\|_{H^1(K)^2}
+\quad\text{for $\bs{v}\in Z$.}
+\]
+\end{lemma}
+\begin{proof}
+For each $E\in\mathcal{E}$ let $\mathcal{N}_E$ denote the set of 
+edges~$E'\in\mathcal{E}$ such that the supports of $\bs{\phi}_E$~and
+$\bs{\phi}_{E'}$ overlap, which will be the case iff $E'$ is one of the
+edges of $K_E^+$~or $K_E^-$. Thus, $\mathcal{N}_E$ has at most five elements,
+and 
+\[
+(\Pi_h\bs{v})\cdot(\Pi_h\bs{v})=\sum_{E\in\mathcal{E}}\sum_{E'\in\mathcal{N}_E}
+    v_Ev_{E'}\bs{\phi}_E\cdot\bs{\phi}_{E'}.
+\]
+By shape regularity, there is a constant~$\kappa>0$ such that 
+$\area(K)\ge\kappa h^2$ for all~$K\in\mathcal{T}$.  Thus, recalling
+\eqref{eq: h E area K}, when $E'=E$ we have
+\[
+\int_\Omega\bs{\phi}_E\cdot\bs{\phi}_{E}=\int_{K_E^+\cup K_E^-}|\bs{\phi}_E|^2
+    \le\int_{K_E^+}\biggl(\frac{h_{K_E^+}}{\area(K_E^+)/2}\biggr)^2
+    +\int_{K_E^-}\biggl(\frac{h_{K_E^-}}{\area(K_E^-)/2}\biggr)^2
+    \le\frac{8}{\kappa}
+\]
+and when $E'\in\mathcal{N}(E)$ differs from~$E$ with~$K$ the overlapping
+element,
+\[
+\biggl|\int_\Omega\bs{\phi}_E\cdot\bs{\phi}_{E'}\biggr|
+    \le\int_K|\bs{\phi}_E||\bs{\phi}_{E'}|
+    \le\int_K\biggl(\frac{h_K}{\area(K)/2}\biggr)^2\le\frac{4}{\kappa}.
+\]
+Therefore,
+\begin{align*}
+\int_\Omega|\Pi_h\bs{v}|^2&\le\frac{8}{\kappa}\sum_{E\in\mathcal{E}}
+    \sum_{E'\in\mathcal{N}(E)}|v_E||v_{E'}|
+\le\frac{4}{\kappa}\sum_{E\in\mathcal{E}}\sum_{E'\in\mathcal{N}(E)}
+    \bigl(|v|_E^2+|v|_{E'}^2\bigr)\\
+&\le\frac{20}{\kappa}\sum_{E\in\mathcal{E}}|v|_E^2
+\le\frac{20}{\kappa}\sum_{K\in\mathcal{T}}\sum_{E\subseteq\partial K}|v_E|^2
+\end{align*}
+and since $|v_E|^2\le\len(E)\int_E|\bs{v}|^2$, we see 
+using~\ref{lem: trace on K} that
+\[
+\sum_{E\subseteq\partial K}|v_E|^2
+    \le\sum_{E\subseteq\partial K}h_K\int_{\partial K}|\bs{v}|^2
+    \le C\biggl(\int_K|\bs{v}|^2+h_K\int_K|D\bs{v}|^2\biggr),
+\]
+implying the result.
+\end{proof}
 
 We will also use the usual $L_2$ projector~$P_h:L_2(\Omega)\to W_h$ satisfying
 \begin{equation}\label{eq: orthoprojector pcwise const}
@@ -932,20 +1020,25 @@ f_{\bs{v}}=\begin{cases}
 \end{cases}
 \]
 By elliptic regularity,
-\[
+\begin{equation}\label{eq: norm G v div}
 \|\mathcal{G}\bs{v}\|_{H^1(\Omega)^2}\le\|\nabla\theta\|_{H^1(B)^2}
     \le\|\theta\|_{H^2(B)^2}
     \le C\|f_{\bs{v}}\|_{L_2(B)}=C\|\nabla\cdot\bs{v}\|
-\]
+\end{equation}
 so 
 \begin{equation}\label{eq: G v div}
 \mathcal{G}:H(\div,\Omega)\to H^1(\Omega)^2
 \qquad\text{with}\qquad\nabla\cdot(\mathcal{G}\bs{v})=\nabla\cdot\bs{v}
 \quad\text{on $\Omega$.}
 \end{equation}
+In particular, the second of these properties means that
+\begin{equation}\label{eq: b G v}
+\mathsf{b}(\mathcal{G}\bs{v},w)=\mathsf{b}(\bs{v},w)
+\quad\text{for $\bs{v}\in V$ and $w\in W$.}
+\end{equation}
 We can now extend \cref{lem: Pih Z} as follows.
 
-\begin{lemma}
+\begin{lemma}\label{lem: Fortin property}
 The bilinear form~$\mathsf{b}$ satisfies
 \[
 \mathsf{b}(\Pi_h\mathcal{G}\bs{v},w)=\mathsf{b}(\bs{v},w)
@@ -953,18 +1046,54 @@ The bilinear form~$\mathsf{b}$ satisfies
 \]
 \end{lemma}
 \begin{proof}
-First note that $H^1(\Omega)^2\subseteq Z$ so $\Pi_h\mathcal{B}\bs{v}$ is
-well-defined in~$V_h$ for every~$\bs{v}\in V=H(\div,\Omega)$, whereas
-$\Pi_h\bs{v}$ might not be.  Applying \cref{lem: div Pi h P h} followed 
-by \eqref{eq: orthoprojector pcwise const}~and \eqref{eq: G v div}, we have
-\[
-\mathsf{b}(\Pi_h\mathcal{G}\bs{v},w)
-    =\int_\Omega(\nabla\cdot\Pi_h\mathcal{G}\bs{v})\,w 
-    =\int_\Omega[P_h(\nabla\cdot\mathcal{G}\bs{v})]\,w 
-    =\int_\Omega(\nabla\cdot\mathcal{G}\bs{v})\,w 
-    =\int_\Omega(\nabla\cdot\bs{v})\,w 
-\]
-for all $\bs{v}\in V$ and $w\in W$.
+Let $\bs{v}\in V=H(\div,\Omega)$, and first note that $H^1(\Omega)^2\subseteq Z$ 
+so $\mathcal{G}\bs{v}\in Z$ and hence $\Pi_h\mathcal{G}\bs{v}\in V_h$ is 
+well-defined (whereas $\Pi_h\bs{v}$ might not be).  
+Applying \cref{lem: Pih Z} followed by \eqref{eq: b G v}, we have
+$\mathsf{b}(\Pi_h\mathcal{G}\bs{v},w)=\mathsf{b}(\mathcal{G}\bs{v},w)
+=\mathsf{b}(\bs{v},w)$ for all $w\in W$.
 \end{proof}
+
+\begin{theorem}
+There is a constant~$\beta_1>0$ such that for every~$w\in W_h$ there 
+exists $\bs{v}\in V_h$ satisfying
+\[
+\mathsf{b}(\bs{v},w)\ge\beta_1\|\bs{v}\|_V\|w\|.
+\]
+Here, $\beta_1$ may depend on the shape regularity of~$\mathcal{T}$ but is
+independent of~$h$.
+\end{theorem}
+\begin{proof}
+Let $w\in W_h$. By \cref{thm: inf sup beta}, there exists $\bs{v}_0\in V$ 
+such that $\mathsf{b}(\bs{v}_0,w)\ge\beta\|\bs{v}_0\|_V\|w\|$.  Define
+$\bs{v}=\Pi_h\mathcal{G}\bs{v}_0\in V_h$ and note that 
+$\nabla\cdot\bs{v}\in W_h$ so 
+\[
+\|\nabla\cdot\bs{v}\|^2=\mathsf{b}(\bs{v},\nabla\cdot\bs{v})
+    =\mathsf{b}(\Pi_h\mathcal{G}\bs{v}_0,\nabla\cdot\bs{v})
+    =\mathsf{b}(\bs{v}_0,\nabla\cdot\bs{v})
+        \le\|\nabla\cdot\bs{v}_0\|\|\nabla\cdot\bs{v}\|,
+\]
+showing that $\|\nabla\cdot\bs{v}\|\le\|\nabla\cdot\bs{v}_0\|$.  In addition,
+\cref{lem: Pih square integrable}~and \eqref{eq: norm G v div} imply
+\[
+\|\bs{v}\|\le C\|\mathcal{G}\bs{v}_0\|_{H^1(\Omega)^2}
+    \le C\|\nabla\cdot\bs{v}_0\|,
+\]
+so $\|\bs{v}\|_V\le C\|\bs{v}_0\|V$ and therefore 
+by \cref{lem: Fortin property}, 
+\[
+\mathsf{b}(\bs{v},w)=\mathsf{b}(\bs{v}_0,w)
+    \le\beta\|\bs{v}_0\|_V\|w\|\ge(\beta/C)\|\bs{v}\|_V\|w\|.
+\]
+\end{proof}
+\begin{corollary}
+The mixed finite element method satisfies the discrete inf-sup condition:
+\[
+\mathop{\mathrm{inf}\vphantom{\sup}}_{0\ne w\in W_h}
+    \sup_{\bs{0}\ne\bs{v}\in V_h}
+\frac{\mathsf{b}(\bs{v},w)}{\|\bs{v}\|_V\|w\|}\ge\beta_1>0.
+\]
+\end{corollary}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Convergence}
